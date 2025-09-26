@@ -7,7 +7,8 @@ public class Interactable : MonoBehaviour
     public enum Type
     {
         Interact,
-        Item
+        Item,
+        Climbable
     }
     public Type type;
     // Start is called before the first frame update
@@ -22,7 +23,7 @@ public class Interactable : MonoBehaviour
         
     }
 
-    public void Interact()
+    public void Interact(PlayerController player) // does this need to be passed in? could use gamemanager.player
     {
         switch (type)
         {
@@ -32,6 +33,14 @@ public class Interactable : MonoBehaviour
             case Type.Item:
                 Debug.Log(gameObject.name+" pickup");
                 break;
+            case Type.Climbable:
+                Climb(player);
+                break;
         }
+    }
+
+    void Climb(PlayerController player)
+    {
+        player.Climb(transform);
     }
 }
