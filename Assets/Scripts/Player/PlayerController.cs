@@ -31,9 +31,11 @@ public class PlayerController : MonoBehaviour
     void OnUse()
     {
         Collider[] interactColliders = Physics.OverlapBox(interactCollider.bounds.center, interactCollider.bounds.extents, transform.rotation, layerMask);
+        Vector3 pos = interactCollider.bounds.center + interactCollider.bounds.extents;
+        Debug.DrawLine(pos, pos + transform.forward, Color.red, 1);
+        
         if (interactColliders.Length > 0) // interact priority??
         {
-            Debug.DrawLine(interactCollider.bounds.center, interactColliders[0].transform.position, Color.red, 1);
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);
         }
     }
@@ -46,16 +48,24 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log(climbableSurface.position);
         
-        controller.enabled = false; // must be disabled to override the root motion being applied by animator (i think)
-        float y = transform.position.y;
+        Quaternion rotation = climbableSurface.rotation;
         Vector3 climbPos = climbableSurface.position-climbableSurface.forward;
-        transform.SetPositionAndRotation(climbPos, climbableSurface.rotation);
-        controller.enabled = true;
+        string triggerName = "Climb";
         
         // determine if drop or ascent (height difference)
+        if (climbableSurface.transform.position.y < transform.position.y)
+        {
+            rotation = Quaternion.LookRotation(-climbableSurface.forward, transform.up);
+            climbPos = climbableSurface.position+climbableSurface.forward;
+            triggerName = "Drop";
+        }
         
+        controller.enabled = false; // must be disabled to override the root motion being applied by animator (i think)
+        climbPos.y = transform.position.y;
+        transform.SetPositionAndRotation(climbPos, rotation);
+        controller.enabled = true;
         
-        animator.SetTrigger("Climb");
+        animator.SetTrigger(triggerName);
         //transform.position = new Vector3(climbPos.x, 10, climbPos.z);
     }
     // Update is called once per frame

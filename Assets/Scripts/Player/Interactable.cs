@@ -34,6 +34,7 @@ public class Interactable : MonoBehaviour
                 Debug.Log(gameObject.name+" pickup");
                 break;
             case Type.Climbable:
+                Debug.Log("climb");
                 Climb(player);
                 break;
         }
