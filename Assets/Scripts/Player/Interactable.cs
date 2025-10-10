@@ -8,7 +8,8 @@ public class Interactable : MonoBehaviour
     {
         Interact,
         Item,
-        Climbable
+        Climbable,
+        Door
     }
     public Type type;
     // Start is called before the first frame update
@@ -36,6 +37,10 @@ public class Interactable : MonoBehaviour
             case Type.Climbable:
                 Debug.Log("climb");
                 Climb(player);
+                break;
+            case Type.Door:
+                Door d = GetComponent<Door>();
+                if (d != null) d.OpenDoor();
                 break;
         }
     }
