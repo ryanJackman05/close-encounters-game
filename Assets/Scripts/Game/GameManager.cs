@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
         camCanvas = Camera.main.GetComponentInChildren<Canvas>();
         player = GameObject.Find("Player").GetComponent<PlayerController>();
         cameraManager = GameObject.Find("Camera Manager").GetComponent<CameraManager>();
+        DontDestroyOnLoad(player.gameObject);
     }
 
     // Update is called once per frame
@@ -27,9 +28,7 @@ public class GameManager : MonoBehaviour
 
     public void EnterDoor(Door door)
     {
-        Debug.Log(door.name);
         //cameraManager.SwitchRoom();
-        SceneManager.LoadScene(door.scene, LoadSceneMode.Additive);
         StartCoroutine(cameraManager.SwitchRoom(door));
     }
 }

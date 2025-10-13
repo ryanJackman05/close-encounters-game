@@ -68,6 +68,13 @@ public class PlayerController : MonoBehaviour
         animator.SetTrigger(triggerName);
         //transform.position = new Vector3(climbPos.x, 10, climbPos.z);
     }
+
+    public void SetPos(Vector3 pos)
+    {
+        controller.enabled = false;
+        transform.position = pos;
+        controller.enabled = true;
+    }
     // Update is called once per frame
     void Update()
     {
