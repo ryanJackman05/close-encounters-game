@@ -26,8 +26,7 @@ public class CameraManager : MonoBehaviour
         instance = this;
         mainCam = Camera.main.GetComponent<CinemachineBrain>();
         DontDestroyOnLoad(mainCam.gameObject);
-        doorAnchor = GameObject.Find("DoorAnchor").transform;
-        playableDirector = GameObject.Find("Transition Zone").GetComponent<PlayableDirector>();
+        DontDestroyOnLoad(blackOut.transform.parent.gameObject);
     }
 
     // Update is called once per frame
@@ -58,7 +57,6 @@ public class CameraManager : MonoBehaviour
 
     public IEnumerator SwitchRoom(Door door)
     {
-        Debug.Log(door.name);
         fadeOpacity = 1;
         yield return new WaitUntil(() => blackOut.color.a >= 1);
         SceneManager.LoadSceneAsync(door.scene, LoadSceneMode.Additive);

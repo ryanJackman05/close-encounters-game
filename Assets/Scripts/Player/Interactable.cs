@@ -33,6 +33,8 @@ public class Interactable : MonoBehaviour
                 break;
             case Type.Item:
                 Debug.Log(gameObject.name+" pickup");
+                PickupItem i = GetComponent<PickupItem>();
+                if (i != null) player.PickUpItem(i);
                 break;
             case Type.Climbable:
                 Debug.Log("climb");

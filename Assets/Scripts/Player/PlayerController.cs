@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     int layerMask;
     public BoxCollider interactCollider;
+    public Inventory inventory;
     public float moveSpeed, turnSpeed;
     public bool canMove;
     // Start is called before the first frame update
@@ -37,6 +38,14 @@ public class PlayerController : MonoBehaviour
         if (interactColliders.Length > 0) // interact priority??
         {
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);
+        }
+    }
+
+    public void PickUpItem(PickupItem pickup)
+    {
+        if (inventory.AddItem(pickup)) // if add is successful
+        {
+            Destroy(pickup.gameObject);
         }
     }
     void OnFire()
