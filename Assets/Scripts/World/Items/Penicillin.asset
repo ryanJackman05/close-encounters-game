@@ -16,4 +16,5 @@ MonoBehaviour:
   type: healing
   stackable: 1
   maxAmount: 2
+  iconSprite: {fileID: 1404306014, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
   useCases: 00000000030000000200000004000000

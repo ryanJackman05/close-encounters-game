@@ -16,4 +16,5 @@ MonoBehaviour:
   type: ammo
   stackable: 1
   maxAmount: 20
+  iconSprite: {fileID: -962412036, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
   useCases: 

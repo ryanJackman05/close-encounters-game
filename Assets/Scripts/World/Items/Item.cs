@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "New Item", menuName = "Items/New Item")]
 public class Item : ScriptableObject
@@ -9,6 +10,8 @@ public class Item : ScriptableObject
     public string type;
     public bool stackable; // bool for whether an item's displayed counter depends on amount
     public int maxAmount;
+    public Sprite iconSprite;
+    
     
     public enum UseCase // will be used to label and list the available options when selecting an Item in Inventory, and check whether Item is usable, equipable, etc
     {
