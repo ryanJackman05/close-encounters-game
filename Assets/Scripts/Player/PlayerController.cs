@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
@@ -41,11 +42,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void PickUpItem(PickupItem pickup)
+    public /*async*/ void PickUpItem(PickupItem pickup)
     {
+        canMove = false;
+        //Task<bool> addItemTask = inventory.AddItem(pickup);
+        //bool itemAdded = await addItemTask;
         if (inventory.AddItem(pickup)) // if add is successful
         {
-            Destroy(pickup.gameObject);
+            canMove = true;
         }
     }
     void OnFire()
@@ -53,10 +57,14 @@ public class PlayerController : MonoBehaviour
         animator.SetTrigger("Fire");
     }
 
+    void OnInventory()
+    {
+        inventory.OpenInventory();
+        // close or open inventory
+    }
+
     public void Climb(Transform climbableSurface)
     {
-        Debug.Log(climbableSurface.position);
-        
         Quaternion rotation = climbableSurface.rotation;
         Vector3 climbPos = climbableSurface.position-climbableSurface.forward;
         string triggerName = "Climb";
@@ -89,7 +97,7 @@ public class PlayerController : MonoBehaviour
     {
         if (canMove)
         {
-            // boost forward speed if sprinting
+            // todo boost forward speed if sprinting
             controller.Move(moveInput.y * moveSpeed * Time.deltaTime * transform.forward);
             transform.Rotate(0, moveInput.x * Time.deltaTime * turnSpeed, 0);
         }

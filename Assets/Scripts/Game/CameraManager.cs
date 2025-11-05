@@ -91,7 +91,7 @@ public class CameraManager : MonoBehaviour
     {
         CameraManager.instance.mainCam.GetComponent<Camera>().enabled = true; // main camera starts off disabled, switch on
     }
-    IEnumerator Fade(int opacity)
+    /*IEnumerator Fade(int opacity)
     {
         while (blackOut.color.a < opacity)
         {
@@ -114,6 +114,11 @@ public class CameraManager : MonoBehaviour
                 yield break;
             }
         }
+    }*/
+
+    public void Fade(int opacity)
+    {
+        fadeOpacity = opacity;
     }
     void Activate(string name)
     {

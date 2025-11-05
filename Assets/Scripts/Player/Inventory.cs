@@ -1,24 +1,36 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Button = UnityEngine.UIElements.Button;
 
 public class Inventory : MonoBehaviour
 {
+    // consts
+    private static readonly Vector3 ITEM_OPTIONS_MENU_OFFSET = new Vector3(-60,0);
+
     //public Dictionary<string, int>
     //public List<InventoryItem> items = new List<InventoryItem>();
+    public bool isOpen, setOpen; // setOpen: waiter boolean that marks the status for Update to begin opening. setOpen will always be false/true before isOpen, and a stable pause state is when both are equal
+    
     public InventoryItem[] items = new InventoryItem[8];
-    Image[] images;
+    GameObject firstSlotGameObject = null;
+    Image[] images; // references to the image component of each itemSlot
 
-    public GameObject inventoryPanel, itemSlotPrefab;
+    public GameObject itemsPanel, inventoryScreen, itemOptionsPanel, itemSlotPrefab;
+    
+    public RectTransform selectionPointer;
     // Start is called before the first frame update
     void Start()
     {
         images = new Image[8];
         for (int i = 0; i < items.Length; i++)
         {
-            GameObject slot = Instantiate(itemSlotPrefab, inventoryPanel.transform);
+            GameObject slot = Instantiate(itemSlotPrefab, itemsPanel.transform);
+            if(i==0) firstSlotGameObject = slot;
             images[i] = slot.GetComponent<Image>();
             int x = i%2==0?-22:22;
             int y = 66 - (i/2*44);
@@ -29,21 +41,102 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isOpen)
+        {
+            if(EventSystem.current.currentSelectedGameObject != null)
+                selectionPointer.position = EventSystem.current.currentSelectedGameObject.transform.position;
+        }
         
+        // TODO OPTIMIZE
+        if (setOpen /*!= isOpen*/)
+        {
+            // wait until faded
+            if (!isOpen && CameraManager.instance.faded)
+            {
+                isOpen = true;
+                inventoryScreen.SetActive(true);
+                CameraManager.instance.Fade(0);
+                EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
+            }
+        }
+        else
+        {
+            if (isOpen && CameraManager.instance.faded)
+            {
+                isOpen = false;
+                inventoryScreen.SetActive(false);
+                CameraManager.instance.Fade(0);
+                GameManager.instance.SetPause(false);
+            }
+        }
     }
 
-    public bool AddItem(PickupItem pickup)
+    public void OpenInventory()
+    {
+        if (!isOpen)
+        {
+            GameManager.instance.SetPause(true);
+            CameraManager.instance.Fade(1);
+            setOpen = true;
+        }
+        else
+        {// check if not in prompt, or menu open. Only close fully if no popups
+            if ( /*Not in menu*/true)
+            {
+                CameraManager.instance.Fade(1);
+                setOpen = false;
+            }
+        }
+    }
+
+    public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
+    {
+        InventoryItem item = null;
+        for (int i = 0; i < images.Length; i++)
+        {
+            if (images[i] == itemSlot)
+            { // same element. Get item info and change options
+                item = items[i]; // i should correlate between images and items
+                break;
+            }
+        }
+        if (item == null) return;
+        
+        SetUpOptionsPanel(item);
+        itemOptionsPanel.SetActive(true);
+        itemOptionsPanel.transform.position = itemSlot.transform.position + ITEM_OPTIONS_MENU_OFFSET;
+        EventSystem.current.SetSelectedGameObject(itemOptionsPanel);
+    }
+
+    void SetUpOptionsPanel(InventoryItem invItem) // rewrite the options panel's buttons to fit invItem.item's useCases
+    {
+        UI_ItemOption[] options = itemOptionsPanel.GetComponentsInChildren<UI_ItemOption>();
+        for (int uc = 0; uc < invItem.item.useCases.Length; uc++)
+        { // foreach useCase
+            // make a button
+            print(Vector3.down * (20 * uc));
+            options[uc].SetOption(invItem.item.useCases[uc], uc);
+        }
+        EventSystem.current.SetSelectedGameObject(options[0].gameObject);
+    }
+
+    public /*async Task<bool>*/bool AddItem(PickupItem pickup)
     {
         for(int i=0;i<items.Length;i++) // check all item slots
         {
-            if (items[i].item == null)
+            if (items[i].item == null) // if empty
             {
+                int leftOver = pickup.amount - pickup.item.maxAmount;
+                if (leftOver > 0) pickup.amount = leftOver;
+                else Destroy(pickup.gameObject); // there is no item left on floor
                 items[i] = new InventoryItem(pickup);
                 UpdateIcons();
                 return true;
             }
+            // if not same item
             if (items[i].item.name != pickup.item.name || !items[i].item.stackable) continue; // continue to next slot
             int returnAmount = items[i].AddAmount(pickup.amount);
+            print(returnAmount);
             if (returnAmount == -1)
             {
                 return false;
@@ -51,14 +144,22 @@ public class Inventory : MonoBehaviour
             if (returnAmount > 0)
             {
                 /*Put back on floor*/;
+                pickup.amount = returnAmount;
+                UpdateIcons();
+                return true;
             }
             // returnAmount must be 0
+            Destroy(pickup.gameObject);
             UpdateIcons();
             return true;
         }
         return false;
     }
 
+    public int GetIdOfItemPanel()
+    {
+        return 0;
+    }
     public void UpdateIcons() // set all images to the image reference within each Item scriptableObject
     {
         for (int i = 0; i < items.Length; i++)

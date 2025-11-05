@@ -7,6 +7,7 @@ TagManager:
   - Interact
   - CameraTrigger
   - Door
+  - UI_item
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - 
   - 
   - Interact
-  - 
+  - Item
   - 
   - 
   - 

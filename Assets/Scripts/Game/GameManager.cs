@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     CameraManager cameraManager;
     public Canvas camCanvas;
+    
+    bool isPaused = false;
     // Start is called before the first frame update
     void Awake()
     {
@@ -30,5 +32,15 @@ public class GameManager : MonoBehaviour
     {
         //cameraManager.SwitchRoom();
         StartCoroutine(cameraManager.SwitchRoom(door));
+    }
+
+    public void SetPause(bool paused)
+    {
+        Time.timeScale = paused ? 0 : 1;
+    }
+
+    public void Debug()
+    {
+        print("DEBUG");
     }
 }
