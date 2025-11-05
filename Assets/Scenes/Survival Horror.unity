@@ -955,7 +955,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Pivot.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1015,7 +1015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -20
+      value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1032,6 +1032,10 @@ PrefabInstance:
     - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3371,7 +3375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Pivot.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3431,7 +3435,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -40
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3448,6 +3452,10 @@ PrefabInstance:
     - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Navigation.m_Mode
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3708,6 +3716,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1378408881}
   - component: {fileID: 1378408880}
+  - component: {fileID: 1378408882}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -3743,6 +3752,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1378408882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378408879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a75917e567f25ac45977851755c9f4e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1448051859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3761,7 +3782,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Pivot.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3821,7 +3842,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -60
+      value: -70
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3843,6 +3864,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
       objectReference: {fileID: 1531807052}
+    - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4809,7 +4834,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2048376151
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5130,7 +5155,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_Pivot.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchorMax.x
@@ -5186,11 +5211,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.0000038146973
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 4581192971175315789, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5212,6 +5237,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnDown
       value: 
       objectReference: {fileID: 428032818}
+    - target: {fileID: 8279567852754624450, guid: d34f46f317fc8b44cb8efa7838a78801, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

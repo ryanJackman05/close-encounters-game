@@ -11,10 +11,9 @@ public class Inventory : MonoBehaviour
 {
     // consts
     private static readonly Vector3 ITEM_OPTIONS_MENU_OFFSET = new Vector3(-60,0);
-
-    //public Dictionary<string, int>
-    //public List<InventoryItem> items = new List<InventoryItem>();
+    
     public bool isOpen, setOpen; // setOpen: waiter boolean that marks the status for Update to begin opening. setOpen will always be false/true before isOpen, and a stable pause state is when both are equal
+    private InventoryItem selectedItem = null;
     
     public InventoryItem[] items = new InventoryItem[8];
     GameObject firstSlotGameObject = null;
@@ -71,7 +70,7 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    public void OpenInventory()
+    public void ToggleInventory()
     {
         if (!isOpen)
         {
@@ -89,23 +88,41 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    void OnInventory()
+    {
+        if (selectedItem != null && itemOptionsPanel.activeInHierarchy)
+        { // in menu context. Back out to main inventory
+            CloseItemOptionsPanel();
+            selectedItem = null;
+        }
+        else
+        { // not in any context, close inventory
+            ToggleInventory();
+        }
+    }
+
     public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
     {
-        InventoryItem item = null;
+        selectedItem = null;
         for (int i = 0; i < images.Length; i++)
         {
             if (images[i] == itemSlot)
-            { // same element. Get item info and change options
-                item = items[i]; // i should correlate between images and items
+            { // same Image component. Get item info and change options
+                selectedItem = items[i]; // i should correlate between images and items
                 break;
             }
         }
-        if (item == null) return;
+        if (selectedItem == null) return;
         
-        SetUpOptionsPanel(item);
+        SetUpOptionsPanel(selectedItem); // change options
         itemOptionsPanel.SetActive(true);
         itemOptionsPanel.transform.position = itemSlot.transform.position + ITEM_OPTIONS_MENU_OFFSET;
-        EventSystem.current.SetSelectedGameObject(itemOptionsPanel);
+    }
+
+    public void CloseItemOptionsPanel()
+    {
+        EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
+        itemOptionsPanel.SetActive(false);
     }
 
     void SetUpOptionsPanel(InventoryItem invItem) // rewrite the options panel's buttons to fit invItem.item's useCases
@@ -113,8 +130,7 @@ public class Inventory : MonoBehaviour
         UI_ItemOption[] options = itemOptionsPanel.GetComponentsInChildren<UI_ItemOption>();
         for (int uc = 0; uc < invItem.item.useCases.Length; uc++)
         { // foreach useCase
-            // make a button
-            print(Vector3.down * (20 * uc));
+            // place & update a button
             options[uc].SetOption(invItem.item.useCases[uc], uc);
         }
         EventSystem.current.SetSelectedGameObject(options[0].gameObject);

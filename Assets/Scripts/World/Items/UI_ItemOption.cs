@@ -13,35 +13,32 @@ public class UI_ItemOption : MonoBehaviour
     // Start is called before the first frame update
     public void SetOption(Item.UseCase useCase, int index) // index = index/position in list of uses
     {
-        rectTransform.anchoredPosition = Vector2.down * (20 * index - 10);
+        rectTransform.anchoredPosition = Vector2.down * ((20 * index) + 10);
+        print(Vector2.down * (20 * index - 10));
         button.onClick.RemoveAllListeners();
-        UnityAction action = () => {};
         switch (useCase)
         {
             case Item.UseCase.Use:
-                action += UseOption;
+                button.onClick.AddListener(UseOption);
                 break;
             case Item.UseCase.Equip:
-                action += EquipOption;
+                button.onClick.AddListener(EquipOption);
                 break;
             case Item.UseCase.Drop:
-                action += DropOption;
+                button.onClick.AddListener(DropOption);
                 break;
             case Item.UseCase.Examine:
-                action += ExamineOption;
+                button.onClick.AddListener(ExamineOption);
                 break;
-            default: return;
+            default: return; // if no valid useCase, don't update the button
         }
-       
-        action += ExamineOption;
-        button.onClick.AddListener(action);
         
         displayText.text = useCase.ToString();
     }
 
     public void UseOption()
     {
-        
+        print("use");
     }
 
     public void EquipOption()
@@ -49,13 +46,13 @@ public class UI_ItemOption : MonoBehaviour
         
     }
 
-    public void DropOption()
-    {
-        
-    }
-
     public void ExamineOption()
     {
-        
+        print("examine");
+    }
+
+    public void DropOption()
+    {
+        print("drop");
     }
 }

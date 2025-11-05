@@ -36,7 +36,7 @@ public class PlayerController : MonoBehaviour
         Vector3 pos = interactCollider.bounds.center + interactCollider.bounds.extents;
         Debug.DrawLine(pos, pos + transform.forward, Color.red, 1);
         
-        if (interactColliders.Length > 0) // interact priority??
+        if (interactColliders.Length > 0) // todo interact priority yes or no??
         {
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);
         }
@@ -52,14 +52,16 @@ public class PlayerController : MonoBehaviour
             canMove = true;
         }
     }
-    void OnFire()
+    /*void OnFire()
     {
         animator.SetTrigger("Fire");
-    }
+    }*/
 
     void OnInventory()
     {
-        inventory.OpenInventory();
+        if (!inventory.isOpen) inventory.ToggleInventory(); // player can open inventory, but is not in control of closing it
+        // todo prevent all input depending on pause state - canMove or input.enabled?
+        
         // close or open inventory
     }
 
