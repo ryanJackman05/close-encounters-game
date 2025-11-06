@@ -11,6 +11,7 @@ public class Inventory : MonoBehaviour
 {
     // consts
     private static readonly Vector3 ITEM_OPTIONS_MENU_OFFSET = new Vector3(-60,0);
+    private LayerMask mask;
     
     public bool isOpen, setOpen; // setOpen: waiter boolean that marks the status for Update to begin opening. setOpen will always be false/true before isOpen, and a stable pause state is when both are equal
     private InventoryItem selectedItem = null;
@@ -25,6 +26,7 @@ public class Inventory : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        mask = LayerMask.GetMask("Interact");
         images = new Image[8];
         for (int i = 0; i < items.Length; i++)
         {
@@ -90,12 +92,13 @@ public class Inventory : MonoBehaviour
 
     void OnInventory()
     {
+        print("mnj");
         if (selectedItem != null && itemOptionsPanel.activeInHierarchy)
         { // in menu context. Back out to main inventory
             CloseItemOptionsPanel();
             selectedItem = null;
         }
-        else
+        else if (isOpen)
         { // not in any context, close inventory
             ToggleInventory();
         }
@@ -104,6 +107,7 @@ public class Inventory : MonoBehaviour
     public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
     {
         selectedItem = null;
+        // get relevant Item Panel
         for (int i = 0; i < images.Length; i++)
         {
             if (images[i] == itemSlot)
@@ -172,6 +176,41 @@ public class Inventory : MonoBehaviour
         return false;
     }
 
+    public bool hasItem(Item item)
+    {
+        foreach (InventoryItem i in items)
+        {
+            if (i.item == item)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    public void UseSelectedItem()
+    {
+        Collider[] interactColliders = Physics.OverlapBox(transform.position + transform.forward*.5f, new Vector3(.5f, 1, .5f), transform.rotation, mask);
+        if (interactColliders.Length > 0) // todo interact priority yes or no??
+        {
+            bool worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
+            print(worked ? "Activated" : "That didn't work");
+            // todo -> "that doesn't go here" | [play event]
+        }
+        
+    }
+    public void ExamineSelectedItem()
+    {
+        
+    }
+    public void DropSelectedItem()
+    {
+        
+    }
+    public void EquipSelectedItem()
+    {
+        
+    }
+    
     public int GetIdOfItemPanel()
     {
         return 0;

@@ -14,7 +14,6 @@ public class UI_ItemOption : MonoBehaviour
     public void SetOption(Item.UseCase useCase, int index) // index = index/position in list of uses
     {
         rectTransform.anchoredPosition = Vector2.down * ((20 * index) + 10);
-        print(Vector2.down * (20 * index - 10));
         button.onClick.RemoveAllListeners();
         switch (useCase)
         {
@@ -36,23 +35,23 @@ public class UI_ItemOption : MonoBehaviour
         displayText.text = useCase.ToString();
     }
 
-    public void UseOption()
+    void UseOption()
     {
-        print("use");
+        GameManager.player.inventory.UseSelectedItem();
     }
 
-    public void EquipOption()
+    void EquipOption()
     {
-        
+        GameManager.player.inventory.EquipSelectedItem();
     }
 
-    public void ExamineOption()
+    void ExamineOption()
     {
-        print("examine");
+        GameManager.player.inventory.ExamineSelectedItem();
     }
 
-    public void DropOption()
+    void DropOption()
     {
-        print("drop");
+        GameManager.player.inventory.DropSelectedItem();
     }
 }

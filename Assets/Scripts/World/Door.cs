@@ -7,7 +7,7 @@ public class Door : MonoBehaviour
     public Animator doorAnim;
     public bool isUnlocked;
 
-    public string key;
+    public Item key;
     public string scene; // scene to switch to
 
     public int doorIndex, nextDoorIndex; // index of this door, and index of the door it leads to
@@ -25,9 +25,25 @@ public class Door : MonoBehaviour
 
     public void OpenDoor()
     {
-        GameManager.instance.EnterDoor(this);
+        if (isUnlocked)
+        {
+            GameManager.instance.EnterDoor(this);
+        }
+        else if (GameManager.player.inventory.hasItem(key))
+        {
+            isUnlocked = true;
+            print(gameObject.name + " unlocked");// todo display unlocked message
+        }
+        else
+        {
+            print(gameObject.name + " locked");// todo display locked message
+        }
     }
 
+    public bool TryUnlock()
+    {
+        return GameManager.player.inventory.hasItem(key);
+    }
     public void DoorAnimation()
     {
         doorAnim.Play("open");

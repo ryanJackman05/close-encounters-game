@@ -8,6 +8,7 @@ public class Item : ScriptableObject
 {
     public new string name; // id of item, used to compare with inventory before picking up
     public string type;
+    public string description;
     public bool stackable; // bool for whether an item's displayed counter depends on amount
     public int maxAmount;
     public Sprite iconSprite;

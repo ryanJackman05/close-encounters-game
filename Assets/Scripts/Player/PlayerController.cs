@@ -35,7 +35,7 @@ public class PlayerController : MonoBehaviour
         Collider[] interactColliders = Physics.OverlapBox(interactCollider.bounds.center, interactCollider.bounds.extents, transform.rotation, layerMask);
         Vector3 pos = interactCollider.bounds.center + interactCollider.bounds.extents;
         Debug.DrawLine(pos, pos + transform.forward, Color.red, 1);
-        
+        print(interactCollider.size);
         if (interactColliders.Length > 0) // todo interact priority yes or no??
         {
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);

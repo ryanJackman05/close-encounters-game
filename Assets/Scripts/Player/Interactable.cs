@@ -12,6 +12,8 @@ public class Interactable : MonoBehaviour
         Door
     }
     public Type type;
+
+    public Item keyItem; // for triggering an event/cutscene
     // Start is called before the first frame update
     void Start()
     {
@@ -38,7 +40,7 @@ public class Interactable : MonoBehaviour
                 break;
             case Type.Climbable:
                 Debug.Log("climb");
-                Climb(player);
+                Climb(player); // probably should call climb directly
                 break;
             case Type.Door:
                 Door d = GetComponent<Door>();
@@ -50,5 +52,20 @@ public class Interactable : MonoBehaviour
     void Climb(PlayerController player)
     {
         player.Climb(transform);
+    }
+
+    void Interact()
+    {
+        
+    }
+
+    public bool Interact(Item key) // for use from Inventory
+    {
+        if (key == keyItem || keyItem == null)
+        {
+            SendMessage("Activate", SendMessageOptions.DontRequireReceiver);
+            return true;
+        }
+        else return false;
     }
 }
