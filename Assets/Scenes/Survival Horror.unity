@@ -1357,9 +1357,10 @@ GameObject:
   m_Component:
   - component: {fileID: 482341513}
   - component: {fileID: 482341515}
+  - component: {fileID: 482341516}
   - component: {fileID: 482341514}
   m_Layer: 5
-  m_Name: Examine Text
+  m_Name: Examine Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1423,6 +1424,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 482341512}
   m_CullTransparentMesh: 1
+--- !u!114 &482341516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 482341512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f6ab5ed8430eb941ad7b35e9c456e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  text: {fileID: 923829861}
 --- !u!4 &512062992 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8443980364593811608, guid: cfc311401f381fc4194ef47c3d940f1c, type: 3}
@@ -4000,9 +4014,10 @@ MonoBehaviour:
     maxAmount: 0
   itemsPanel: {fileID: 1226197611}
   inventoryScreen: {fileID: 2141800341}
-  itemOptionsPanel: {fileID: 2048376150}
   itemSlotPrefab: {fileID: 2291412889083208030, guid: f43ca5c1a699bd24b80d928d4676dd79, type: 3}
+  itemOptionsPanel: {fileID: 2048376150}
   dropItemPanel: {fileID: 651984909}
+  examineView: {fileID: 482341516}
   selectionPointer: {fileID: 1113183090}
   examineItem: {fileID: 841536081}
 --- !u!1 &1350609200

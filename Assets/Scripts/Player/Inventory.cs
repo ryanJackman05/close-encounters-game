@@ -20,8 +20,12 @@ public class Inventory : MonoBehaviour
     GameObject firstSlotGameObject = null;
     Image[] images; // references to the image component of each itemSlot
 
-    public GameObject itemsPanel, inventoryScreen, itemOptionsPanel, itemSlotPrefab;
+    public GameObject itemsPanel, inventoryScreen, itemSlotPrefab;
+
+    [Header("Menus and Selection")]
+    public GameObject itemOptionsPanel;
     public UI_DropItemPanel dropItemPanel;
+    public UI_ExamineView examineView;
     public RectTransform selectionPointer;
 
     public GameObject examineItem;
@@ -92,11 +96,15 @@ public class Inventory : MonoBehaviour
         }
     }
 
-    void OnInventory()
+    void OnInventory() // when inventory key pressed
     {
-        if (selectedItem != null && itemOptionsPanel.activeInHierarchy)
+        if (selectedItem != null && 
+            (itemOptionsPanel.activeInHierarchy 
+             || dropItemPanel.gameObject.activeInHierarchy 
+             || examineView.gameObject.activeInHierarchy)) // if any menus currently open
         { // in menu context. Back out to main inventory
-            CloseItemOptionsPanel();
+            CloseDropItemPanel();
+            CloseExamineView();
             selectedItem = null;
         }
         else if (isOpen)
@@ -144,11 +152,20 @@ public class Inventory : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(options[0].gameObject);
     }
 
-    void OpenExamineView(InventoryItem item)
+    void OpenExamineView()
     {
-        
+        examineView.Open(selectedItem.item);
+        examineItem.GetComponent<MeshFilter>().mesh = selectedItem.item.model;
+        examineItem.GetComponent<MeshRenderer>().material = selectedItem.item.material;
+        examineItem.GetComponent<Animation>().Play("examine_PopUp");
     }
-
+    void CloseExamineView() // back out of examine view and reset 
+    {
+        examineView.Open(selectedItem.item);
+        examineItem.GetComponent<MeshFilter>().mesh = null;
+        examineItem.GetComponent<MeshRenderer>().material = null;
+        EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
+    }
     public void CloseDropItemPanel()
     {
         //EventSystem.current.SetSelectedGameObject(firstSlotGameObject); called by CloseItemOptionsPanel
@@ -205,6 +222,7 @@ public class Inventory : MonoBehaviour
         // collapse menus
         CloseDropItemPanel();
         CloseItemOptionsPanel();
+        CloseExamineView();
         UpdateIcons();
     }
     public bool hasItem(Item item)
@@ -233,10 +251,8 @@ public class Inventory : MonoBehaviour
     }
     public void ExamineOption() // called by itemOption
     {
-        examineItem.GetComponent<MeshFilter>().mesh = selectedItem.item.model;
-        examineItem.GetComponent<MeshRenderer>().material = selectedItem.item.material;
-        examineItem.GetComponent<Animation>().Play("examine_PopUp");
-        examineText
+        CloseItemOptionsPanel(); // close options, move selection and focus to examine view
+        OpenExamineView();
     }
     public void DropOption() // called by itemOption
     {
