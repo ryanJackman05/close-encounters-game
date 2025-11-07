@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
@@ -8,29 +9,31 @@ public class GameManager : MonoBehaviour
 {
     public static PlayerController player;
     public static GameManager instance;
-    CameraManager cameraManager;
-    public Canvas camCanvas;
+    public CameraManager cameraManager;
     
     bool isPaused = false;
     // Start is called before the first frame update
     void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            instance.cameraManager = this.cameraManager;
+            Destroy(gameObject); // destroy if new manager
+            return;
+        }
+        // \/\/\/ The rest of this code will only ever be called by the first manager   
         instance = this;
-        camCanvas = Camera.main.GetComponentInChildren<Canvas>();
+        DontDestroyOnLoad(gameObject);
         player = GameObject.Find("Player").GetComponent<PlayerController>();
-        cameraManager = GameObject.Find("Camera Manager").GetComponent<CameraManager>();
         DontDestroyOnLoad(player.gameObject);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        DontDestroyOnLoad(EventSystem.current);
     }
 
     public void EnterDoor(Door door)
     {
         //cameraManager.SwitchRoom();
+        print(CameraManager.instance.GetInstanceID());
+        print(cameraManager.GetInstanceID());
         StartCoroutine(cameraManager.SwitchRoom(door));
     }
 

@@ -29,9 +29,12 @@ public class Inventory : MonoBehaviour
     public RectTransform selectionPointer;
 
     public GameObject examineItem;
+
+    public GameObject itemViewer; // box for examining items; DontDestoryOnLoad
     // Start is called before the first frame update
     void Start()
     {
+        DontDestroyOnLoad(itemViewer);
         mask = LayerMask.GetMask("Interact");
         images = new Image[8];
         for (int i = 0; i < items.Length; i++)

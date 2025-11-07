@@ -46,7 +46,7 @@ public class Door : MonoBehaviour
     }
     public void DoorAnimation()
     {
-        doorAnim.Play("open");
+        if(doorAnim!=null)doorAnim.Play("open");
     }
 
     public void MoveToTransition()

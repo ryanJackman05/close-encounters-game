@@ -14,7 +14,7 @@ public class UI_FocusSelect : MonoBehaviour
         lastselect = new GameObject();
     }
     // Update is called once per frame
-    void Update () {         
+    void Update () {
         if (EventSystem.current.currentSelectedGameObject == null)
         {
             EventSystem.current.SetSelectedGameObject(lastselect);
