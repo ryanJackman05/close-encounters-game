@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Old Key
   type: 
-  description: An old, rusted key
+  description: An old, rusted house key
   stackable: 0
   maxAmount: 1
   iconSprite: {fileID: -1096256399, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
   model: {fileID: 0}
   material: {fileID: 0}
-  useCases: 00000000
+  useCases: 0000000003000000

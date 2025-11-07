@@ -35,6 +35,7 @@ public class Inventory : MonoBehaviour
     void Start()
     {
         DontDestroyOnLoad(itemViewer);
+        DontDestroyOnLoad(selectionPointer.root.gameObject);
         mask = LayerMask.GetMask("Interact");
         images = new Image[8];
         for (int i = 0; i < items.Length; i++)
@@ -244,9 +245,13 @@ public class Inventory : MonoBehaviour
         Collider[] interactColliders = Physics.OverlapBox(transform.position + transform.forward*.5f, new Vector3(.5f, 1, .5f), transform.rotation, mask);
         if (interactColliders.Length > 0) // todo interact priority yes or no??
         {
-            bool worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
+            if (interactColliders[0].gameObject.GetComponent<Interactable>() != null)
+            {
+                bool worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
+                print(worked ? "Activated" : "That didn't work");
+            }
+            
             CloseItemOptionsPanel();
-            print(worked ? "Activated" : "That didn't work");
             ToggleInventory();
             // todo -> "that doesn't go here" | [play event]
         }

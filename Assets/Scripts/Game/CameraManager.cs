@@ -23,9 +23,12 @@ public class CameraManager : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        if(instance != null) mainCam.gameObject.SetActive(false);
+        if (instance != null)
+        {
+            Destroy(blackOut.transform.root);
+            mainCam.gameObject.SetActive(false);
+        }
         instance = this;
-        if(blackOut!=null)DontDestroyOnLoad(blackOut.transform.root.gameObject);
     }
 
     // Update is called once per frame
