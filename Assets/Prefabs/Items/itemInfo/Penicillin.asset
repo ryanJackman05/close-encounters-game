@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Penicillin
   type: healing
+  description: A needle containing a fast-acting antibiotic
   stackable: 1
   maxAmount: 2
   iconSprite: {fileID: 1404306014, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
+  model: {fileID: 0}
+  material: {fileID: 0}
   useCases: 000000000300000002000000

@@ -37,21 +37,21 @@ public class UI_ItemOption : MonoBehaviour
 
     void UseOption()
     {
-        GameManager.player.inventory.UseSelectedItem();
+        GameManager.player.inventory.UseOption();
     }
 
     void EquipOption()
     {
-        GameManager.player.inventory.EquipSelectedItem();
+        GameManager.player.inventory.EquipOption();
     }
 
     void ExamineOption()
     {
-        GameManager.player.inventory.ExamineSelectedItem();
+        GameManager.player.inventory.ExamineOption();
     }
 
     void DropOption()
     {
-        GameManager.player.inventory.DropSelectedItem();
+        GameManager.player.inventory.DropOption();
     }
 }

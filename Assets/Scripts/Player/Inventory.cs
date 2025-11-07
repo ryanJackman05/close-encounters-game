@@ -21,8 +21,10 @@ public class Inventory : MonoBehaviour
     Image[] images; // references to the image component of each itemSlot
 
     public GameObject itemsPanel, inventoryScreen, itemOptionsPanel, itemSlotPrefab;
-    
+    public UI_DropItemPanel dropItemPanel;
     public RectTransform selectionPointer;
+
+    public GameObject examineItem;
     // Start is called before the first frame update
     void Start()
     {
@@ -92,7 +94,6 @@ public class Inventory : MonoBehaviour
 
     void OnInventory()
     {
-        print("mnj");
         if (selectedItem != null && itemOptionsPanel.activeInHierarchy)
         { // in menu context. Back out to main inventory
             CloseItemOptionsPanel();
@@ -103,7 +104,7 @@ public class Inventory : MonoBehaviour
             ToggleInventory();
         }
     }
-
+    // todo show item name in examine text when cursor is over itemslot
     public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
     {
         selectedItem = null;
@@ -116,8 +117,11 @@ public class Inventory : MonoBehaviour
                 break;
             }
         }
-        if (selectedItem == null) return;
-        
+        if (selectedItem == null || selectedItem.item == null) // make sure selected item slot has item
+        {
+            selectedItem = null; // for safety
+            return; 
+        }
         SetUpOptionsPanel(selectedItem); // change options
         itemOptionsPanel.SetActive(true);
         itemOptionsPanel.transform.position = itemSlot.transform.position + ITEM_OPTIONS_MENU_OFFSET;
@@ -140,6 +144,17 @@ public class Inventory : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(options[0].gameObject);
     }
 
+    void OpenExamineView(InventoryItem item)
+    {
+        
+    }
+
+    public void CloseDropItemPanel()
+    {
+        //EventSystem.current.SetSelectedGameObject(firstSlotGameObject); called by CloseItemOptionsPanel
+        CloseItemOptionsPanel();
+        dropItemPanel.gameObject.SetActive(false);
+    }
     public /*async Task<bool>*/bool AddItem(PickupItem pickup)
     {
         for(int i=0;i<items.Length;i++) // check all item slots
@@ -176,6 +191,22 @@ public class Inventory : MonoBehaviour
         return false;
     }
 
+    public void DropSelectedItem() // todo improve selectedItem with index
+    {
+        for(int i=0;i<items.Length;i++) // check all item slots
+        {
+            if (items[i] == selectedItem) // if empty
+            {
+                items[i] = new InventoryItem();
+                print("dropped");
+                break;
+            }
+        }
+        // collapse menus
+        CloseDropItemPanel();
+        CloseItemOptionsPanel();
+        UpdateIcons();
+    }
     public bool hasItem(Item item)
     {
         foreach (InventoryItem i in items)
@@ -187,26 +218,32 @@ public class Inventory : MonoBehaviour
         }
         return false;
     }
-    public void UseSelectedItem()
+    public void UseOption() // called by itemOption
     {
         Collider[] interactColliders = Physics.OverlapBox(transform.position + transform.forward*.5f, new Vector3(.5f, 1, .5f), transform.rotation, mask);
         if (interactColliders.Length > 0) // todo interact priority yes or no??
         {
             bool worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
+            CloseItemOptionsPanel();
             print(worked ? "Activated" : "That didn't work");
+            ToggleInventory();
             // todo -> "that doesn't go here" | [play event]
         }
         
     }
-    public void ExamineSelectedItem()
+    public void ExamineOption() // called by itemOption
     {
-        
+        examineItem.GetComponent<MeshFilter>().mesh = selectedItem.item.model;
+        examineItem.GetComponent<MeshRenderer>().material = selectedItem.item.material;
+        examineItem.GetComponent<Animation>().Play("examine_PopUp");
+        examineText
     }
-    public void DropSelectedItem()
+    public void DropOption() // called by itemOption
     {
-        
+        dropItemPanel.gameObject.SetActive(true);
+        dropItemPanel.Open();
     }
-    public void EquipSelectedItem()
+    public void EquipOption()
     {
         
     }

@@ -12,6 +12,8 @@ public class Item : ScriptableObject
     public bool stackable; // bool for whether an item's displayed counter depends on amount
     public int maxAmount;
     public Sprite iconSprite;
+    public Mesh model;
+    public Material material;
     
     
     public enum UseCase // will be used to label and list the available options when selecting an Item in Inventory, and check whether Item is usable, equipable, etc
