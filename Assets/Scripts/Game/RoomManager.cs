@@ -53,19 +53,19 @@ public class RoomManager : MonoBehaviour
         // Disable items already collected
         foreach (var item in FindObjectsOfType<PickupItem>())
         {
-            if (state.collectedItems.Contains(item.GetInstanceID()))
+            if (state.collectedItems.Contains(item.name))
                 item.gameObject.SetActive(false);
         }
 
         // Disable cutscenes already run
         foreach (var cutscene in FindObjectsOfType<CutscenePlayer>())
         {
-            if (state.triggeredCutscenes.Contains(cutscene.GetInstanceID()))
+            if (state.triggeredCutscenes.Contains(cutscene.name))
                 cutscene.enabled = false;
         }
     }
 
-    public void MarkItemCollected(string sceneName, int itemID)
+    public void MarkItemCollected(string sceneName, string itemID)
     {
         if (!sceneStates.ContainsKey(sceneName))
             sceneStates[sceneName] = new SceneState();
@@ -77,7 +77,7 @@ public class RoomManager : MonoBehaviour
         SaveSceneState(sceneName, state);
     }
 
-    public void MarkCutscenePlayed(string sceneName, int cutsceneID)
+    public void MarkCutscenePlayed(string sceneName, string cutsceneID)
     {
         if (!sceneStates.ContainsKey(sceneName))
             sceneStates[sceneName] = new SceneState();
@@ -113,6 +113,6 @@ public class RoomManager : MonoBehaviour
 [System.Serializable]
 public class SceneState
 {
-    public List<int> collectedItems = new List<int>();
-    public List<int> triggeredCutscenes = new List<int>();
+    public List<string> collectedItems = new List<string>();
+    public List<string> triggeredCutscenes = new List<string>();
 }

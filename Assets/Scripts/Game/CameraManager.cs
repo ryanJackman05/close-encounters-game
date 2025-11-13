@@ -25,8 +25,10 @@ public class CameraManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Destroy(blackOut.transform.root);
+            //Destroy(blackOut.transform.root);
             mainCam.gameObject.SetActive(false);
+            print("BALCK" + instance.blackOut.name);
+            blackOut = instance.blackOut;
         }
         instance = this;
     }
@@ -59,7 +61,6 @@ public class CameraManager : MonoBehaviour
 
     public IEnumerator SwitchRoom(Door door)
     {
-        print(name);
         fadeOpacity = 1;
         yield return new WaitUntil(() => blackOut.color.a >= 1);
         SceneManager.LoadSceneAsync(door.scene, LoadSceneMode.Additive);
@@ -71,7 +72,9 @@ public class CameraManager : MonoBehaviour
         door.DoorAnimation();
         yield return new WaitUntil(() => (mainCam.transform.position - door.transform.position).magnitude < 1);
         fadeOpacity = 1;
-        yield return new WaitUntil(() => SceneManager.GetSceneByName(door.scene).isLoaded && playableDirector.time == 0);
+        yield return new WaitUntil(() => SceneManager.GetSceneByName(door.scene).isLoaded); // todo: scene might not load until after cutscene is over. Needs to be adapted.
+        instance.Fade(1);
+        yield return new WaitUntil(() => playableDirector.time == 0); // resets to 0 when complete, not 1
         foreach (Door _door in GameObject.FindObjectsByType<Door>(FindObjectsSortMode.None))
         {
             if (_door.gameObject.scene == SceneManager.GetSceneByName(door.scene) &&
@@ -90,11 +93,11 @@ public class CameraManager : MonoBehaviour
         playableDirector.Play();
     }
 
-    void SwitchToNextScene() // give control of main camera and virtual camera to new CameraManager
+    void SwitchToNextScene() // give control of main camera and virtual camera to new CameraManager, which will automatically be made instance
     {
-        mainCam.gameObject.SetActive(false);
-        instance.mainCam.gameObject.SetActive(true);
-        instance.blackOut = this.blackOut;
+        mainCam.gameObject.SetActive(false); // disable own mainCam
+        instance.mainCam.gameObject.SetActive(true); // enable instance's mainCam
+        instance.blackOut = this.blackOut; // pass blackout
         instance.Fade(0);
         //CameraManager.instance.mainCam.GetComponent<Camera>().enabled = true; // main camera starts off disabled, switch on
     }

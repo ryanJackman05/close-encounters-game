@@ -50,6 +50,7 @@ public class PlayerController : MonoBehaviour
         if (inventory.AddItem(pickup)) // if add is successful
         {
             canMove = true;
+            RoomManager.Instance.MarkItemCollected(pickup.gameObject.scene.name, pickup.name);
         }
     }
     /*void OnFire()

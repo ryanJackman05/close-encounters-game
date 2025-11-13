@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: gardenKey
   m_EditorClassIdentifier: 
   name: Bronze Key
-  type: 
+  type: Key
   description: A usuable key that would fit an outdoor lock
   stackable: 0
   maxAmount: 1
