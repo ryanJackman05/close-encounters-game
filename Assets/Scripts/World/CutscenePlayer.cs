@@ -20,6 +20,6 @@ public class CutscenePlayer : MonoBehaviour
 
     void Activate()
     {
-        print("cutscene play: "+gameObject.name);
+        director.Play();
     }
 }
