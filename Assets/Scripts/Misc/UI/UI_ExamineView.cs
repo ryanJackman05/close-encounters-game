@@ -13,4 +13,14 @@ public class UI_ExamineView : MonoBehaviour
         text.text = item.description;
         EventSystem.current.SetSelectedGameObject(text.gameObject);
     }
+
+    public void SetText(string displayText)
+    {
+        text.text = displayText;
+    }
+
+    public void ClearText()
+    {
+        text.text = "";
+    }
 }

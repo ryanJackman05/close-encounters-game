@@ -6,6 +6,8 @@ using UnityEngine.Playables;
 public class CutscenePlayer : MonoBehaviour
 {
     public PlayableDirector director;
+
+    private bool played = false; // cutscenePLayer will be disabled by room manager on second load, but this is another protection against replaying
     // Start is called before the first frame update
     void Start()
     {
@@ -20,6 +22,9 @@ public class CutscenePlayer : MonoBehaviour
 
     void Activate()
     {
+        if (played) return;
+        RoomManager.Instance.MarkCutscenePlayed(gameObject.scene.name, name);
         director.Play();
+        played = true;
     }
 }

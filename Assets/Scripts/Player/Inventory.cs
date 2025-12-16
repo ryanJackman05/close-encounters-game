@@ -54,8 +54,20 @@ public class Inventory : MonoBehaviour
     {
         if (isOpen)
         {
-            if(EventSystem.current.currentSelectedGameObject != null)
+            if (EventSystem.current.currentSelectedGameObject != null)
+            {
+                examineView.ClearText();
+                UI_ItemSlot slot = EventSystem.current.currentSelectedGameObject.GetComponent<UI_ItemSlot>();
+                for (int i = 0; i < images.Length; i++)
+                {
+                    if (images[i] == slot.itemImage && items[i].item != null)
+                    { // same Image component. Get item info and change options
+                        examineView.SetText(items[i].item.name); // i should correlate between images and items
+                        break;
+                    }
+                }
                 selectionPointer.position = EventSystem.current.currentSelectedGameObject.transform.position;
+            }
         }
         
         // TODO OPTIMIZE
@@ -165,7 +177,7 @@ public class Inventory : MonoBehaviour
     }
     void CloseExamineView() // back out of examine view and reset 
     {
-        examineView.Open(selectedItem.item);
+        examineView.ClearText();
         examineItem.GetComponent<MeshFilter>().mesh = null;
         examineItem.GetComponent<MeshRenderer>().material = null;
         EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
@@ -240,19 +252,28 @@ public class Inventory : MonoBehaviour
         }
         return false;
     }
-    public void UseOption() // called by itemOption
+    public void UseOption() // called by itemOption. "Uses" the currently selected item
     {
         Collider[] interactColliders = Physics.OverlapBox(transform.position + transform.forward*.5f, new Vector3(.5f, 1, .5f), transform.rotation, mask);
         if (interactColliders.Length > 0) // todo interact priority yes or no??
         {
+            bool worked = false;
             if (interactColliders[0].gameObject.GetComponent<Interactable>() != null)
             {
-                bool worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
+                worked = interactColliders[0].gameObject.GetComponent<Interactable>().Interact(selectedItem.item);
                 print(worked ? "Activated" : "That didn't work");
             }
-            
-            CloseItemOptionsPanel();
-            ToggleInventory();
+
+            if (worked)
+            {
+                DropSelectedItem();
+                CloseItemOptionsPanel();
+                ToggleInventory();
+            }
+            else
+            {
+                examineView.SetText("That didn't work.");
+            }
             // todo -> "that doesn't go here" | [play event]
         }
         
