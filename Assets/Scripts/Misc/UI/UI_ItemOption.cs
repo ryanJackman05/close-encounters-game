@@ -23,6 +23,9 @@ public class UI_ItemOption : MonoBehaviour
             case Item.UseCase.Equip:
                 button.onClick.AddListener(EquipOption);
                 break;
+            case Item.UseCase.Unequip:
+                button.onClick.AddListener(UnequipOption);
+                break;
             case Item.UseCase.Drop:
                 button.onClick.AddListener(DropOption);
                 break;
@@ -43,6 +46,11 @@ public class UI_ItemOption : MonoBehaviour
     void EquipOption()
     {
         GameManager.player.inventory.EquipOption();
+    }
+    
+    void UnequipOption()
+    {
+        GameManager.player.inventory.UnequipOption();
     }
 
     void ExamineOption()

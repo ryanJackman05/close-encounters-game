@@ -17,8 +17,10 @@ public class Inventory : MonoBehaviour
     private InventoryItem selectedItem = null;
     
     public InventoryItem[] items = new InventoryItem[8];
+    public InventoryItem equippedItem = null;
     GameObject firstSlotGameObject = null;
     Image[] images; // references to the image component of each itemSlot
+    public Image equippedItemImage; // Image component of the top item slot
 
     public GameObject itemsPanel, inventoryScreen, itemSlotPrefab;
 
@@ -27,6 +29,7 @@ public class Inventory : MonoBehaviour
     public UI_DropItemPanel dropItemPanel;
     public UI_ExamineView examineView;
     public RectTransform selectionPointer;
+    public Sprite empty;
 
     public GameObject examineItem;
 
@@ -57,15 +60,18 @@ public class Inventory : MonoBehaviour
             if (EventSystem.current.currentSelectedGameObject != null)
             {
                 examineView.ClearText();
-                UI_ItemSlot slot = EventSystem.current.currentSelectedGameObject.GetComponent<UI_ItemSlot>();
-                for (int i = 0; i < images.Length; i++)
+                if (EventSystem.current.currentSelectedGameObject.GetComponent<UI_ItemSlot>() is var slot && slot != null)
                 {
-                    if (images[i] == slot.itemImage && items[i].item != null)
-                    { // same Image component. Get item info and change options
-                        examineView.SetText(items[i].item.name); // i should correlate between images and items
-                        break;
+                    for (int i = 0; i < images.Length; i++)
+                    {
+                        if (images[i] == slot.itemImage && items[i].item != null)
+                        { // same Image component. Get item info and change options
+                            examineView.SetText(items[i].item.name); // i should correlate between images and items
+                            break;
+                        }
                     }
                 }
+                
                 selectionPointer.position = EventSystem.current.currentSelectedGameObject.transform.position;
             }
         }
@@ -128,7 +134,14 @@ public class Inventory : MonoBehaviour
             ToggleInventory();
         }
     }
-    // todo show item name in examine text when cursor is over itemslot
+
+    void OnNavigate()
+    {
+        if (EventSystem.current.currentSelectedGameObject != null)
+        {
+            print(EventSystem.current.currentSelectedGameObject.name);
+        }
+    }
     public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
     {
         selectedItem = null;
@@ -163,6 +176,12 @@ public class Inventory : MonoBehaviour
         for (int uc = 0; uc < invItem.item.useCases.Length; uc++)
         { // foreach useCase
             // place & update a button
+            if (invItem.item.useCases[uc] == Item.UseCase.Equip && equippedItem == invItem)
+            {// if the next button is equip, but the current item is already equipped
+                options[uc].SetOption(Item.UseCase.Unequip, uc); // set button to unequip
+                continue;
+            }
+            // otherwise as normal
             options[uc].SetOption(invItem.item.useCases[uc], uc);
         }
         EventSystem.current.SetSelectedGameObject(options[0].gameObject);
@@ -290,7 +309,16 @@ public class Inventory : MonoBehaviour
     }
     public void EquipOption()
     {
-        
+        equippedItem = selectedItem;
+        CloseItemOptionsPanel();
+        UpdateIcons();
+    }
+    public void UnequipOption()
+    {
+        equippedItem = null;
+        equippedItemImage.sprite = empty;
+        CloseItemOptionsPanel();
+        UpdateIcons();
     }
     
     public int GetIdOfItemPanel()
@@ -307,8 +335,18 @@ public class Inventory : MonoBehaviour
             }
             else
             {
-                images[i].sprite = itemSlotPrefab.GetComponent<Image>().sprite;
+                images[i].sprite = itemSlotPrefab.GetComponent<Image>().sprite; // todo should probably be changed to itemImage
             }
         }
+
+        if (equippedItem != null)
+        {
+            if (equippedItem.item != null)
+            {
+                print("nhi");
+                equippedItemImage.sprite = equippedItem.item.iconSprite;
+            }
+        }
+        
     }
 }

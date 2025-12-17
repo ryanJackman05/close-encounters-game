@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb1adb81a6b0c864c86ccdc8dca8567e, type: 3}
+  m_Name: pistol
+  m_EditorClassIdentifier: 
+  name: Pistol
+  type: Weapon
+  description: A standard handgun
+  stackable: 1
+  maxAmount: 15
+  iconSprite: {fileID: -2061122664, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
+  model: {fileID: 0}
+  material: {fileID: 0}
+  useCases: 0100000003000000
+  ammo: {fileID: 11400000, guid: 59499e703f4c1a34f86b245eecc0aac0, type: 2}
+  damage: 5
+  clipSize: 15
+  fireSpeed: 0.8
+  reloadSpeed: 1.2
