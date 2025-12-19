@@ -18,9 +18,10 @@ MonoBehaviour:
   stackable: 1
   maxAmount: 15
   iconSprite: {fileID: -2061122664, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
-  model: {fileID: 0}
-  material: {fileID: 0}
-  useCases: 0100000003000000
+  model: {fileID: -1388485733357891733, guid: a9d3289d1f0214a47a465be16ba27332, type: 3}
+  modelPrefab: {fileID: 7366831648263407619, guid: de33d3cf9e8a90d4eb2cde61002a99d7, type: 3}
+  material: {fileID: 2100000, guid: dda2e4a7a5b0c774dbff5cca3ab03acc, type: 2}
+  useCases: 010000000300000004000000
   ammo: {fileID: 11400000, guid: 59499e703f4c1a34f86b245eecc0aac0, type: 2}
   damage: 5
   clipSize: 15

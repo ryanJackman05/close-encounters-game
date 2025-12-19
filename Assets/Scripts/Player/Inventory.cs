@@ -23,6 +23,7 @@ public class Inventory : MonoBehaviour
     public Image equippedItemImage; // Image component of the top item slot
 
     public GameObject itemsPanel, inventoryScreen, itemSlotPrefab;
+    public Transform equippedItemAnchor;
 
     [Header("Menus and Selection")]
     public GameObject itemOptionsPanel;
@@ -190,8 +191,24 @@ public class Inventory : MonoBehaviour
     void OpenExamineView()
     {
         examineView.Open(selectedItem.item);
-        examineItem.GetComponent<MeshFilter>().mesh = selectedItem.item.model;
-        examineItem.GetComponent<MeshRenderer>().material = selectedItem.item.material;
+        if (selectedItem.item.model != null)
+        {
+            examineItem.GetComponent<MeshFilter>().mesh = selectedItem.item.model;
+            examineItem.GetComponent<MeshRenderer>().material = selectedItem.item.material;
+        }
+        else
+        {
+            examineItem.GetComponent<MeshFilter>().mesh = null;
+            GameObject g = Instantiate(selectedItem.item.modelPrefab, examineItem.transform);
+            foreach (Transform child in g.transform)
+            {
+                child.gameObject.layer = LayerMask.NameToLayer("Item"); // set the item to be viewable by the item cam
+                foreach (Transform child2 in child) // try another layer lower
+                {
+                    child2.gameObject.layer = LayerMask.NameToLayer("Item");
+                }
+            }
+        }
         examineItem.GetComponent<Animation>().Play("examine_PopUp");
     }
     void CloseExamineView() // back out of examine view and reset 
@@ -310,6 +327,8 @@ public class Inventory : MonoBehaviour
     public void EquipOption()
     {
         equippedItem = selectedItem;
+        print(equippedItemAnchor.name);
+        Instantiate(equippedItem.item.modelPrefab, equippedItemAnchor);
         CloseItemOptionsPanel();
         UpdateIcons();
     }
@@ -317,6 +336,7 @@ public class Inventory : MonoBehaviour
     {
         equippedItem = null;
         equippedItemImage.sprite = empty;
+        Destroy(equippedItemAnchor.GetComponentInChildren<Transform>().gameObject);
         CloseItemOptionsPanel();
         UpdateIcons();
     }

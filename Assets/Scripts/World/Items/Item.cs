@@ -13,6 +13,7 @@ public class Item : ScriptableObject
     public int maxAmount;
     public Sprite iconSprite;
     public Mesh model;
+    public GameObject modelPrefab; // an alternate model parameter for use with multi-piece models
     public Material material;
     
     
