@@ -330,6 +330,7 @@ public class Inventory : MonoBehaviour
         print(equippedItemAnchor.name);
         Instantiate(equippedItem.item.modelPrefab, equippedItemAnchor);
         CloseItemOptionsPanel();
+        selectedItem = null;
         UpdateIcons();
     }
     public void UnequipOption()

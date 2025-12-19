@@ -16,6 +16,8 @@ public class PlayerController : MonoBehaviour
     public Inventory inventory;
     public float moveSpeed, turnSpeed;
     public bool canMove;
+    
+    public GameObject muzzleFlash, impact; // placeholders for sprint 2 particles
     // Start is called before the first frame update
     void Start()
     {
@@ -53,10 +55,29 @@ public class PlayerController : MonoBehaviour
             RoomManager.Instance.MarkItemCollected(pickup.gameObject.scene.name, pickup.name);
         }
     }
-    /*void OnFire()
+
+    public void ShootGun()
     {
-        animator.SetTrigger("Fire");
-    }*/
+        RaycastHit hit;
+        Debug.DrawRay(transform.position+transform.forward, transform.forward, Color.red, 1);
+        Instantiate(muzzleFlash, transform.position+transform.forward, transform.rotation);
+        if (Physics.Raycast(transform.position+transform.forward, transform.forward, out hit, 20))
+        {
+            print(hit.transform.name);
+            Instantiate(impact, hit.point, Quaternion.LookRotation(hit.normal));
+            if (hit.transform.GetComponent<Entity>() != null)
+            {
+                hit.transform.GetComponent<Entity>().Damage(10); // todo make damage be read from the equippedItem
+            }
+        }
+    }
+    void OnFire()
+    {
+        if (inventory.equippedItem != null)
+        {
+            ShootGun();
+        }
+    }
 
     void OnInventory()
     {
@@ -104,6 +125,8 @@ public class PlayerController : MonoBehaviour
             controller.Move(moveInput.y * moveSpeed * Time.deltaTime * transform.forward);
             transform.Rotate(0, moveInput.x * Time.deltaTime * turnSpeed, 0);
         }
+
+        
     }
     private void OnTriggerEnter(Collider other)
     {
