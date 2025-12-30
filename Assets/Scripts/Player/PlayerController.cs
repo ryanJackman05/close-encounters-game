@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     public BoxCollider interactCollider;
     public Inventory inventory;
     public float moveSpeed, turnSpeed;
-    public bool canMove;
+    public bool canMove, grabbed;
     
     public GameObject muzzleFlash, impact; // placeholders for sprint 2 particles
     // Start is called before the first frame update
@@ -109,7 +109,15 @@ public class PlayerController : MonoBehaviour
         animator.SetTrigger(triggerName);
         //transform.position = new Vector3(climbPos.x, 10, climbPos.z);
     }
-
+    
+    public void Grab(EnemyController enemy)
+    {
+        print(enemy.name);
+        canMove = false;
+        transform.position = enemy.transform.position + enemy.transform.forward; // place in front
+        transform.rotation = Quaternion.Euler(enemy.transform.eulerAngles + (Vector3.up * 180)); // flip to face enemy
+        animator.SetTrigger("Grab");
+    }
     public void SetPos(Vector3 pos)
     {
         controller.enabled = false;
