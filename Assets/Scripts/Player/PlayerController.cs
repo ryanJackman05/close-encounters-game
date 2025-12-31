@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     public Inventory inventory;
     public float moveSpeed, turnSpeed;
     public bool canMove, grabbed;
+    private float currentGrabStamina; // the current remaining strength in the enemies grabbed, reduced by mashing E or MouseL
     
     public GameObject muzzleFlash, impact; // placeholders for sprint 2 particles
     // Start is called before the first frame update
@@ -110,13 +111,24 @@ public class PlayerController : MonoBehaviour
         //transform.position = new Vector3(climbPos.x, 10, climbPos.z);
     }
     
-    public void Grab(EnemyController enemy)
+    public bool Grab(EnemyController enemy) // called by enemy when grabbing player
     {
+        if (grabbed) return false;
         print(enemy.name);
         canMove = false;
+        grabbed = true;
         transform.position = enemy.transform.position + enemy.transform.forward; // place in front
         transform.rotation = Quaternion.Euler(enemy.transform.eulerAngles + (Vector3.up * 180)); // flip to face enemy
         animator.SetTrigger("Grab");
+        currentGrabStamina = 3; // set stamina
+        return true;
+    }
+
+    public void EscapeGrab() // called to release the player from the grab
+    {
+        canMove = true;
+        grabbed = false;
+        animator.SetTrigger("EscapeGrab");
     }
     public void SetPos(Vector3 pos)
     {
@@ -142,5 +154,12 @@ public class PlayerController : MonoBehaviour
         {
             other.SendMessageUpwards("Activate", other.name, SendMessageOptions.DontRequireReceiver);
         }
+    }
+    public void Die()
+    {
+        print("Player death");
+        //animator.SetTrigger("Die");
+        //CameraManager.instance.DeathScene();
+        //GameManager.instance.GameOver()
     }
 }

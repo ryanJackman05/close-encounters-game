@@ -9,7 +9,8 @@ public class EnemyController : MonoBehaviour
     public enum EnemyState { Idle, Pursuit, Grab, Stagger}
     public EnemyState currentState = 0;
 
-    public float speed;
+    public float speed, grabCooldown;
+    private float grabTimer;
     
     public NavMeshAgent agent;
     public Animator animator; // the animator of the model
@@ -23,9 +24,13 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // cooldowns
+        if(grabTimer>0) grabTimer -= Time.deltaTime;
+        
+        
         if (currentState == EnemyState.Pursuit)
         {
-            if (agent.isStopped) // has the enemy reached the player?
+            if (agent.remainingDistance < 1 && grabTimer <= 0) // has the enemy reached the player?
             {
                 Grab();
             }
@@ -35,7 +40,7 @@ public class EnemyController : MonoBehaviour
 
     void Grab()
     {
-        grabCollider.enabled = true;
+        grabCollider.enabled = true; // todo change to be controlled by animation
     }
 
     private void OnTriggerEnter(Collider other)
@@ -43,9 +48,12 @@ public class EnemyController : MonoBehaviour
         if (other.tag == "Player")
         {
             //animator.SetTrigger("Grab");
-            print("Player grabbed by: ");
-            other.gameObject.SendMessage("Grab", this, SendMessageOptions.RequireReceiver); // player will handle grab logic
-            grabCollider.enabled = false;
+            print("Player grabbed by "+gameObject.name);
+            if (other.GetComponent<PlayerController>().Grab(this)) // player will handle grab logic
+            {
+                grabCollider.enabled = false;
+                grabTimer = grabCooldown;
+            }
         }
         
     }
