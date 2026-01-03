@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
     private float currentGrabStamina; // the current remaining strength in the enemies grabbed, reduced by mashing E or MouseL
     
     public GameObject muzzleFlash, impact; // placeholders for sprint 2 particles
+
+    private EnemyController grabbingEnemy; // the controller of the enemy currently holding the player
     // Start is called before the first frame update
     void Start()
     {
@@ -114,13 +116,13 @@ public class PlayerController : MonoBehaviour
     public bool Grab(EnemyController enemy) // called by enemy when grabbing player
     {
         if (grabbed) return false;
-        print(enemy.name);
+        grabbingEnemy = enemy;
         canMove = false;
         grabbed = true;
         transform.position = enemy.transform.position + enemy.transform.forward; // place in front
         transform.rotation = Quaternion.Euler(enemy.transform.eulerAngles + (Vector3.up * 180)); // flip to face enemy
         animator.SetTrigger("Grab");
-        currentGrabStamina = 3; // set stamina
+        currentGrabStamina = enemy.grabStamina; // set stamina
         return true;
     }
 
@@ -129,6 +131,7 @@ public class PlayerController : MonoBehaviour
         canMove = true;
         grabbed = false;
         animator.SetTrigger("EscapeGrab");
+        grabbingEnemy.EndGrab();
     }
     public void SetPos(Vector3 pos)
     {

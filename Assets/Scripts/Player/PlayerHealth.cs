@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void Damage(int damage)
     {
+        print("Damage Player for "+damage);
         currentHealth -= damage;
         if (currentHealth <= 0)
         {
