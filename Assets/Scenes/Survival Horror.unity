@@ -1719,7 +1719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   item: {fileID: 11400000, guid: 4b1adba9967ae9648959f09ee1d74e06, type: 2}
-  amount: 1
+  amount: 15
 --- !u!114 &533834920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1817,6 +1817,17 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 8a12f1edc9f812440a65dce619bb7487, type: 2}
+    - target: {fileID: -6057140222963153312, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'Base HumanLArmForearm'\n\tTransform 'Base
+        HumanLArmDigit52'\n\tTransform 'Base HumanLArmDigit31'\n\tTransform 'Base
+        HumanRArmCollarbone'\n\tTransform 'Base HumanLArmDigit12'\n\tTransform 'Base
+        HumanSpine1'\n\tTransform 'Base HumanLArmDigit21'\n\tTransform 'Base HumanRDigit11'\n\tTransform
+        'Base HumanHeadJaw'\n\tTransform 'Base HumanLArmDigit23'\n\tand more ...\n\tFrom
+        animation clip 'ZombieFree@animation'"
+      objectReference: {fileID: 0}
     - target: {fileID: -4216859302048453862, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4499,8 +4510,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019355301}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.34, y: 0, z: -1.15}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -1.82, y: 0, z: 0.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4509,7 +4520,7 @@ Transform:
   - {fileID: 1245771426}
   - {fileID: 555944569}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!143 &1019355308
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5451,6 +5462,7 @@ MonoBehaviour:
     item: {fileID: 0}
     amount: 0
     maxAmount: 0
+  equippedWeapon: {fileID: 0}
   equippedItemImage: {fileID: 4429239854012437393}
   itemsPanel: {fileID: 1226197611}
   inventoryScreen: {fileID: 2141800341}
@@ -5581,6 +5593,7 @@ MonoBehaviour:
   speed: 1
   grabCooldown: 2
   grabDamageInterval: 0.8
+  stunResistance: 0
   agent: {fileID: 1306533598}
   animator: {fileID: 1358769522}
   grabCollider: {fileID: 1306533600}

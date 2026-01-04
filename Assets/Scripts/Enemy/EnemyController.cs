@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class EnemyController : MonoBehaviour
 {
@@ -14,8 +15,14 @@ public class EnemyController : MonoBehaviour
         grabDamage /*damage per grab tick*/, 
         grabStamina /*how many seconds the zombie will be attacking for*/;
 
-    public float speed, grabCooldown, grabDamageInterval;
-    private float grabCooldownTimer, grabDamageTimer;
+    public float speed,
+        grabCooldown, 
+        grabDamageInterval, 
+        stunResistance /*enemy's resilience to being stunned on hit. 0 is no resistance, 1f is max*/;
+    
+    private float grabCooldownTimer,
+        grabDamageTimer,
+        stunMultiplier = 1f;
     
     LayerMask playerMask;
     
@@ -25,6 +32,7 @@ public class EnemyController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        stunMultiplier = 1 - Mathf.Clamp(stunResistance, 0f, 1f);
         playerMask = LayerMask.GetMask("Player");
     }
 
@@ -81,10 +89,26 @@ public class EnemyController : MonoBehaviour
             }
         }
     }
-    public void EndGrab()
+    public void Stun() // used to make enemy recoil from attacks and from grab escapes
     {
         animator.SetTrigger("EscapeGrab");
         state = EnemyState.Stagger;
+    }
+
+    public void Hit(float stunCoefficient)
+    {
+        float r = Random.Range(0f, 1f);
+        float stunChance = stunCoefficient * stunMultiplier;
+
+        if (r < stunChance)
+        {
+            Stun();
+        }
+        else
+        {
+            // basic hit animation
+            // todo blood particle
+        }
     }
 
     private void OnTriggerEnter(Collider other)

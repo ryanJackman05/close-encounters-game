@@ -101,6 +101,15 @@ public class PlayerController : MonoBehaviour
     }
     public void ShootGun()
     {
+        if(inventory.equippedItem == null) return; // check if gun is equipped
+        
+        Weapon gun = inventory.TryShoot(); // check if gun is loaded
+        if (gun == null)
+        {
+            //play gun click sound effect
+            return;
+        }
+        
         RaycastHit hit;
         Debug.DrawRay(transform.position+transform.forward, transform.forward, Color.red, 1);
         Instantiate(muzzleFlash, transform.position+transform.forward, transform.rotation);
@@ -110,8 +119,13 @@ public class PlayerController : MonoBehaviour
             if (hit.transform.GetComponent<Entity>() != null)
             {
                 print("Hit "+ hit.transform.name);
-                hit.transform.GetComponent<Entity>().Damage(10); // todo make damage be read from the equippedItem
+                hit.transform.GetComponent<Entity>().Damage(gun.damage);
             }
+            if (hit.transform.GetComponent<EnemyController>() != null)
+            {
+                hit.transform.GetComponent<EnemyController>().Hit(0.1f); // todo add stun value to Weapon class
+            }
+            
         }
     }
     public void Climb(Transform climbableSurface)
@@ -154,7 +168,7 @@ public class PlayerController : MonoBehaviour
         canMove = true;
         grabbed = false;
         animator.SetTrigger("EscapeGrab");
-        grabbingEnemy.EndGrab();
+        grabbingEnemy.Stun();
         grabbingEnemy = null;
     }
     public void SetPos(Vector3 pos)

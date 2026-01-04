@@ -18,6 +18,7 @@ public class Inventory : MonoBehaviour
     
     public InventoryItem[] items = new InventoryItem[8];
     public InventoryItem equippedItem = null;
+    public Weapon equippedWeapon = null;
     GameObject firstSlotGameObject = null;
     Image[] images; // references to the image component of each itemSlot
     public Image equippedItemImage; // Image component of the top item slot
@@ -330,7 +331,6 @@ public class Inventory : MonoBehaviour
         {
             if (equippedItem.item != null)
             {
-                print("nhi");
                 equippedItemImage.sprite = equippedItem.item.iconSprite;
             }
         }
@@ -353,7 +353,7 @@ public class Inventory : MonoBehaviour
     public void EquipOption()
     {
         equippedItem = selectedItem;
-        print(equippedItemAnchor.name);
+        print("Equipped "+equippedItemAnchor.name);
         Instantiate(equippedItem.item.modelPrefab, equippedItemAnchor);
         CloseItemOptionsPanel();
         selectedItem = null;
@@ -369,11 +369,22 @@ public class Inventory : MonoBehaviour
     }
     
     // ###############################
-    // MISC
+    // MISC & GETTERS
     // ###############################
     public int GetIdOfItemPanel()
     {
         return 0;
+    }
+
+    public Weapon TryShoot() // returns the weapon if the currentItem can be fired
+    {
+        if (equippedItem != null && equippedItem.amount > 0)
+        {
+            Weapon w = equippedItem.item as Weapon;
+            equippedItem.amount--; // remove one bullet todo check if working
+            return w;
+        }
+        return null;
     }
     public bool hasItem(Item item)
     {
