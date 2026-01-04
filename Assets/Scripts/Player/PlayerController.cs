@@ -24,29 +24,70 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //interactCollider.size/2 is the same as interactCollider.bounds.extents, yet no 2 results in a larger overlapcollider???
         layerMask = LayerMask.GetMask("Interact");
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+    } 
+    // Update is called once per frame
+    void Update()
+    {
+        if (currentGrabStamina > 0)
+        {
+            currentGrabStamina -= Time.deltaTime;
+        }
+        else if (grabbingEnemy != null)
+        {
+            EscapeGrab();
+        }
+        if (canMove)
+        {
+            // todo boost forward speed if sprinting
+            controller.Move(moveInput.y * moveSpeed * Time.deltaTime * transform.forward);
+            transform.Rotate(0, moveInput.x * Time.deltaTime * turnSpeed, 0);
+        }
     }
-
+    
+    // ###############################
+    // INPUT HANDLERS
+    // ###############################
     void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
     }
-
     void OnUse()
     {
+        // todo interactCollider.size/2 is the same as interactCollider.bounds.extents, yet no 2 results in a larger overlapcollider???
         Collider[] interactColliders = Physics.OverlapBox(interactCollider.bounds.center, interactCollider.bounds.extents, transform.rotation, layerMask);
         Vector3 pos = interactCollider.bounds.center + interactCollider.bounds.extents;
         Debug.DrawLine(pos, pos + transform.forward, Color.red, 1);
         print(interactCollider.size);
-        if (interactColliders.Length > 0) // todo interact priority yes or no??
+        if (interactColliders.Length > 0) // todo decide interact priority yes or no??
         {
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);
         }
     }
-
+    void OnFire()
+    {
+        if (grabbingEnemy != null && grabbed)
+        {
+            currentGrabStamina -= 0.4f;
+        }
+        if (inventory.equippedItem != null)
+        {
+            ShootGun();
+        }
+    }
+    void OnInventory()
+    {
+        if (!inventory.isOpen) inventory.ToggleInventory(); // player can open inventory, but is not in control of closing it
+        // todo prevent all input depending on pause state - canMove or input.enabled?
+        
+        // close or open inventory
+    }
+    
+    // ###############################
+    // ACTION METHODS
+    // ###############################
     public /*async*/ void PickUpItem(PickupItem pickup)
     {
         canMove = false;
@@ -58,7 +99,6 @@ public class PlayerController : MonoBehaviour
             RoomManager.Instance.MarkItemCollected(pickup.gameObject.scene.name, pickup.name);
         }
     }
-
     public void ShootGun()
     {
         RaycastHit hit;
@@ -66,30 +106,14 @@ public class PlayerController : MonoBehaviour
         Instantiate(muzzleFlash, transform.position+transform.forward, transform.rotation);
         if (Physics.Raycast(transform.position+transform.forward, transform.forward, out hit, 20))
         {
-            print(hit.transform.name);
             Instantiate(impact, hit.point, Quaternion.LookRotation(hit.normal));
             if (hit.transform.GetComponent<Entity>() != null)
             {
+                print("Hit "+ hit.transform.name);
                 hit.transform.GetComponent<Entity>().Damage(10); // todo make damage be read from the equippedItem
             }
         }
     }
-    void OnFire()
-    {
-        if (inventory.equippedItem != null)
-        {
-            ShootGun();
-        }
-    }
-
-    void OnInventory()
-    {
-        if (!inventory.isOpen) inventory.ToggleInventory(); // player can open inventory, but is not in control of closing it
-        // todo prevent all input depending on pause state - canMove or input.enabled?
-        
-        // close or open inventory
-    }
-
     public void Climb(Transform climbableSurface)
     {
         Quaternion rotation = climbableSurface.rotation;
@@ -125,31 +149,19 @@ public class PlayerController : MonoBehaviour
         currentGrabStamina = enemy.grabStamina; // set stamina
         return true;
     }
-
     public void EscapeGrab() // called to release the player from the grab
     {
         canMove = true;
         grabbed = false;
         animator.SetTrigger("EscapeGrab");
         grabbingEnemy.EndGrab();
+        grabbingEnemy = null;
     }
     public void SetPos(Vector3 pos)
     {
         controller.enabled = false;
         transform.position = pos;
         controller.enabled = true;
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        if (canMove)
-        {
-            // todo boost forward speed if sprinting
-            controller.Move(moveInput.y * moveSpeed * Time.deltaTime * transform.forward);
-            transform.Rotate(0, moveInput.x * Time.deltaTime * turnSpeed, 0);
-        }
-
-        
     }
     private void OnTriggerEnter(Collider other)
     {

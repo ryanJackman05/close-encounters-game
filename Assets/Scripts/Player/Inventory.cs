@@ -101,6 +101,36 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    // ###############################
+    // INPUT HANDLERS
+    // ###############################
+    void OnInventory() // when inventory key pressed
+    {
+        if (selectedItem != null && 
+            (itemOptionsPanel.activeInHierarchy 
+             || dropItemPanel.gameObject.activeInHierarchy 
+             || examineView.gameObject.activeInHierarchy)) // if any menus currently open
+        { // in menu context. Back out to main inventory
+            CloseDropItemPanel();
+            CloseExamineView();
+            selectedItem = null;
+        }
+        else if (isOpen)
+        { // not in any context, close inventory
+            ToggleInventory();
+        }
+    }
+    void OnNavigate()
+    {
+        if (EventSystem.current.currentSelectedGameObject != null)
+        {
+            print(EventSystem.current.currentSelectedGameObject.name);
+        }
+    }
+    
+    // ###############################
+    // STATE & MENU CHANGES
+    // ###############################
     public void ToggleInventory()
     {
         if (!isOpen)
@@ -118,31 +148,7 @@ public class Inventory : MonoBehaviour
             }
         }
     }
-
-    void OnInventory() // when inventory key pressed
-    {
-        if (selectedItem != null && 
-            (itemOptionsPanel.activeInHierarchy 
-             || dropItemPanel.gameObject.activeInHierarchy 
-             || examineView.gameObject.activeInHierarchy)) // if any menus currently open
-        { // in menu context. Back out to main inventory
-            CloseDropItemPanel();
-            CloseExamineView();
-            selectedItem = null;
-        }
-        else if (isOpen)
-        { // not in any context, close inventory
-            ToggleInventory();
-        }
-    }
-
-    void OnNavigate()
-    {
-        if (EventSystem.current.currentSelectedGameObject != null)
-        {
-            print(EventSystem.current.currentSelectedGameObject.name);
-        }
-    }
+    
     public void OpenItemOptionsPanel(Image itemSlot) // open item options panel at itemslot position
     {
         selectedItem = null;
@@ -164,13 +170,11 @@ public class Inventory : MonoBehaviour
         itemOptionsPanel.SetActive(true);
         itemOptionsPanel.transform.position = itemSlot.transform.position + ITEM_OPTIONS_MENU_OFFSET;
     }
-
     public void CloseItemOptionsPanel()
     {
         EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
         itemOptionsPanel.SetActive(false);
     }
-
     void SetUpOptionsPanel(InventoryItem invItem) // rewrite the options panel's buttons to fit invItem.item's useCases
     {
         UI_ItemOption[] options = itemOptionsPanel.GetComponentsInChildren<UI_ItemOption>();
@@ -218,12 +222,18 @@ public class Inventory : MonoBehaviour
         examineItem.GetComponent<MeshRenderer>().material = null;
         EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
     }
+    
+    // #### OpenDropItemPanel() does not exist, handled by UI_DropItemPanel.cs
     public void CloseDropItemPanel()
     {
         //EventSystem.current.SetSelectedGameObject(firstSlotGameObject); called by CloseItemOptionsPanel
         CloseItemOptionsPanel();
         dropItemPanel.gameObject.SetActive(false);
     }
+    
+    // ###############################
+    // ACTIONS & UPDATES
+    // ###############################
     public /*async Task<bool>*/bool AddItem(PickupItem pickup)
     {
         for(int i=0;i<items.Length;i++) // check all item slots
@@ -259,7 +269,6 @@ public class Inventory : MonoBehaviour
         }
         return false;
     }
-
     public void DropSelectedItem() // todo improve selectedItem with index
     {
         for(int i=0;i<items.Length;i++) // check all item slots
@@ -276,17 +285,6 @@ public class Inventory : MonoBehaviour
         CloseItemOptionsPanel();
         CloseExamineView();
         UpdateIcons();
-    }
-    public bool hasItem(Item item)
-    {
-        foreach (InventoryItem i in items)
-        {
-            if (i.item == item)
-            {
-                return true;
-            }
-        }
-        return false;
     }
     public void UseOption() // called by itemOption. "Uses" the currently selected item
     {
@@ -314,6 +312,34 @@ public class Inventory : MonoBehaviour
         }
         
     }
+    public void UpdateIcons() // set all images to the image reference within each Item scriptableObject
+    {
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i].item is var invItem && invItem != null)
+            {
+                images[i].sprite = invItem.iconSprite;
+            }
+            else
+            {
+                images[i].sprite = itemSlotPrefab.GetComponent<Image>().sprite; // todo should probably be changed to itemImage
+            }
+        }
+
+        if (equippedItem != null)
+        {
+            if (equippedItem.item != null)
+            {
+                print("nhi");
+                equippedItemImage.sprite = equippedItem.item.iconSprite;
+            }
+        }
+        
+    }
+    
+    // ###############################
+    // ITEM OPTION METHODS
+    // ###############################
     public void ExamineOption() // called by itemOption
     {
         CloseItemOptionsPanel(); // close options, move selection and focus to examine view
@@ -342,32 +368,22 @@ public class Inventory : MonoBehaviour
         UpdateIcons();
     }
     
+    // ###############################
+    // MISC
+    // ###############################
     public int GetIdOfItemPanel()
     {
         return 0;
     }
-    public void UpdateIcons() // set all images to the image reference within each Item scriptableObject
+    public bool hasItem(Item item)
     {
-        for (int i = 0; i < items.Length; i++)
+        foreach (InventoryItem i in items)
         {
-            if (items[i].item is var invItem && invItem != null)
+            if (i.item == item)
             {
-                images[i].sprite = invItem.iconSprite;
-            }
-            else
-            {
-                images[i].sprite = itemSlotPrefab.GetComponent<Image>().sprite; // todo should probably be changed to itemImage
+                return true;
             }
         }
-
-        if (equippedItem != null)
-        {
-            if (equippedItem.item != null)
-            {
-                print("nhi");
-                equippedItemImage.sprite = equippedItem.item.iconSprite;
-            }
-        }
-        
+        return false;
     }
 }

@@ -4499,7 +4499,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019355301}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.06966923, z: -0, w: -0.9975702}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.34, y: 0, z: -1.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4509,7 +4509,7 @@ Transform:
   - {fileID: 1245771426}
   - {fileID: 555944569}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -367.99, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &1019355308
 CharacterController:
   m_ObjectHideFlags: 0
@@ -4571,7 +4571,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentHealth: 100
   maxHealth: 100
-  isPoisoned: 1
+  isPoisoned: 0
 --- !u!1 &1025371262
 GameObject:
   m_ObjectHideFlags: 0
@@ -5477,7 +5477,6 @@ GameObject:
   - component: {fileID: 1306533595}
   - component: {fileID: 1306533598}
   - component: {fileID: 1306533600}
-  - component: {fileID: 1306533601}
   m_Layer: 0
   m_Name: enemy
   m_TagString: Untagged
@@ -5583,7 +5582,7 @@ MonoBehaviour:
   grabCooldown: 2
   grabDamageInterval: 0.8
   agent: {fileID: 1306533598}
-  animator: {fileID: 0}
+  animator: {fileID: 1358769522}
   grabCollider: {fileID: 1306533600}
 --- !u!65 &1306533600
 BoxCollider:
@@ -5606,27 +5605,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5, y: 1, z: 0.5}
   m_Center: {x: 0, y: 0, z: 0.3}
---- !u!95 &1306533601
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1306533594}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1350609200
 GameObject:
   m_ObjectHideFlags: 0
@@ -5688,6 +5666,11 @@ MonoBehaviour:
 --- !u!4 &1358769521 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4216859302048453862, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
+  m_PrefabInstance: {fileID: 533914433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1358769522 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: -6057140222963153312, guid: 8f7380da49034cd488ddff94b1ac35d1, type: 3}
   m_PrefabInstance: {fileID: 533914433}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1371597034
