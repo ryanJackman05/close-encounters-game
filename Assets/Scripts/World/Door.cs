@@ -29,13 +29,16 @@ public class Door : MonoBehaviour
         {
             GameManager.instance.EnterDoor(this);
         }
-        else if (GameManager.player.inventory.hasItem(key))
+        else if (key!=null)
         {
-            isUnlocked = true;
-            print(gameObject.name + " unlocked");// todo display unlocked message
+            if(GameManager.player.inventory.hasItem(key))
+            {
+                Unlock();
+            }
         }
         else
         {
+            // key is null and door is locked, must be opened some other way
             print(gameObject.name + " locked");// todo display locked message
         }
     }
@@ -43,6 +46,14 @@ public class Door : MonoBehaviour
     public bool TryUnlock()
     {
         return GameManager.player.inventory.hasItem(key);
+    }
+
+    public void Unlock()
+    {
+        print(gameObject.name + " unlocked");
+        RoomManager.Instance.MarkDoorUnlocked(gameObject.scene.name, name);
+        isUnlocked = true;
+        // todo display unlocked message
     }
     public void DoorAnimation()
     {

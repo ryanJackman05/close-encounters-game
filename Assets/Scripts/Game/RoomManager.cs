@@ -87,6 +87,14 @@ public class RoomManager : MonoBehaviour
                 enemy.gameObject.SetActive(false); // disable the enemy
             }
         }
+        // Unlock doors that have been unlocked already
+        foreach (var door in FindObjectsOfType<Door>())
+        {
+            if (state.unlockedDoors.Contains(door.name))
+            {
+                door.isUnlocked = true;
+            }
+        }
     }
 
     public void MarkItemCollected(string sceneName, string itemID)
@@ -122,6 +130,17 @@ public class RoomManager : MonoBehaviour
 
         SaveSceneState(sceneName, state);
     }
+    public void MarkDoorUnlocked(string sceneName, string doorID)
+    {
+        if (!sceneStates.ContainsKey(sceneName))
+            sceneStates[sceneName] = new SceneState();
+
+        var state = sceneStates[sceneName];
+        if (!state.unlockedDoors.Contains(doorID))
+            state.unlockedDoors.Add(doorID);
+
+        SaveSceneState(sceneName, state);
+    }
     // --- Persistence ---
 
     private void SaveSceneState(string sceneName, SceneState state)
@@ -149,4 +168,5 @@ public class SceneState
     public List<string> collectedItems = new List<string>();
     public List<string> triggeredCutscenes = new List<string>();
     public List<string> killedEnemies = new List<string>();
+    public List<string> unlockedDoors = new List<string>();
 }

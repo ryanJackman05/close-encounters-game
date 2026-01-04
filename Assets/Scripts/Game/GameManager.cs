@@ -15,6 +15,11 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        // Removing extra EventSystems
+        EventSystem[] es = FindObjectsOfType<EventSystem>();
+        foreach (EventSystem e in es)
+            if(e != EventSystem.current) Destroy(e.gameObject);
+        
         if (instance != null && instance != this)
         {
             instance.cameraManager = this.cameraManager;

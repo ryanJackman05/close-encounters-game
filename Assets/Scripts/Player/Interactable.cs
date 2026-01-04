@@ -14,6 +14,7 @@ public class Interactable : MonoBehaviour
     public Type type;
 
     public Item keyItem; // for triggering an event/cutscene
+    public GameObject activateTarget; // Object that will receive "Activate" message
     // Start is called before the first frame update
     void Start()
     {
@@ -63,6 +64,7 @@ public class Interactable : MonoBehaviour
     {
         if (key == keyItem || keyItem == null)
         {
+            if(activateTarget!=null) activateTarget.SendMessage("Activate");
             SendMessage("Activate", SendMessageOptions.DontRequireReceiver);
             return true;
         }

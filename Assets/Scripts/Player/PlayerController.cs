@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
 
@@ -60,7 +61,7 @@ public class PlayerController : MonoBehaviour
         Collider[] interactColliders = Physics.OverlapBox(interactCollider.bounds.center, interactCollider.bounds.extents, transform.rotation, layerMask);
         Vector3 pos = interactCollider.bounds.center + interactCollider.bounds.extents;
         Debug.DrawLine(pos, pos + transform.forward, Color.red, 1);
-        print(interactCollider.size);
+        //print(interactCollider.size);
         if (interactColliders.Length > 0) // todo decide interact priority yes or no??
         {
             interactColliders[0].SendMessage("Interact", this, SendMessageOptions.DontRequireReceiver);

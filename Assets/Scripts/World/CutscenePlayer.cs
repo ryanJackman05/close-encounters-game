@@ -22,6 +22,7 @@ public class CutscenePlayer : MonoBehaviour
 
     void Activate()
     {
+        if (!enabled) return; // may cause issues, added to fix gem statues triggering cutscenes while component was inactive
         if (played) return;
         RoomManager.Instance.MarkCutscenePlayed(gameObject.scene.name, name);
         director.Play();
