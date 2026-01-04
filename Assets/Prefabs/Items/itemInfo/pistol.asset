@@ -23,7 +23,7 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: dda2e4a7a5b0c774dbff5cca3ab03acc, type: 2}
   useCases: 010000000300000004000000
   ammo: {fileID: 11400000, guid: 59499e703f4c1a34f86b245eecc0aac0, type: 2}
-  damage: 5
+  damage: 10
   clipSize: 15
   fireSpeed: 0.8
   reloadSpeed: 1.2

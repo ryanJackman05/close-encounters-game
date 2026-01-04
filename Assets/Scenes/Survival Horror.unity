@@ -5508,9 +5508,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 641f9ef9d7031664f8341540b7c61230, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  totalHealth: 30
-  currentHealth: 30
-  lastHealth: 30
+  totalHealth: 40
+  currentHealth: 40
+  lastHealth: 40
   eventTrigger: 
   eventListener: {fileID: 0}
 --- !u!136 &1306533596
@@ -5597,6 +5597,7 @@ MonoBehaviour:
   agent: {fileID: 1306533598}
   animator: {fileID: 1358769522}
   grabCollider: {fileID: 1306533600}
+  bodyCollider: {fileID: 1306533596}
 --- !u!65 &1306533600
 BoxCollider:
   m_ObjectHideFlags: 0

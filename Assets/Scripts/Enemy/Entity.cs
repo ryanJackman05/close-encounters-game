@@ -23,7 +23,7 @@ public class Entity : MonoBehaviour
 		currentHealth -= amount;
 		if(currentHealth < 0)
 		{
-			Destroy(gameObject);
+			SendMessage("Die");
 		}
 	}
 }
