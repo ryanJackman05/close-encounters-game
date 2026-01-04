@@ -126,6 +126,7 @@ public class EnemyController : MonoBehaviour
         agent.isStopped = true; // stop all navigation
         animator.SetTrigger("Die"); // transition immediately to death
         state = EnemyState.Dead; // prevent further action
+        RoomManager.Instance.MarkEnemyKilled(gameObject.scene.name, name); // prevent respawn
     }
     private void OnTriggerEnter(Collider other)
     {

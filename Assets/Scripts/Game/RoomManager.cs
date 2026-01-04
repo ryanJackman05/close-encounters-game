@@ -69,13 +69,22 @@ public class RoomManager : MonoBehaviour
                 cutscene.enabled = false;
             }
         }
-
+        // (Keeping this code just in case, should work without)
 		// Disable cutscenes already run
-        foreach (var cutscene in FindObjectsOfType<PlayableDirector>())
+        /*foreach (var cutscene in FindObjectsOfType<PlayableDirector>())
         {
             if (state.triggeredCutscenes.Contains(cutscene.name))
             {
                 cutscene.Play();
+            }
+        }*/
+        
+        // Disable cutscenes already run
+        foreach (var enemy in FindObjectsOfType<EnemyController>())
+        {
+            if (state.killedEnemies.Contains(enemy.name))
+            {
+                enemy.gameObject.SetActive(false); // disable the enemy
             }
         }
     }
@@ -91,7 +100,6 @@ public class RoomManager : MonoBehaviour
 
         SaveSceneState(sceneName, state);
     }
-
     public void MarkCutscenePlayed(string sceneName, string cutsceneID)
     {
         if (!sceneStates.ContainsKey(sceneName))
@@ -103,7 +111,17 @@ public class RoomManager : MonoBehaviour
 
         SaveSceneState(sceneName, state);
     }
+    public void MarkEnemyKilled(string sceneName, string enemyID)
+    {
+        if (!sceneStates.ContainsKey(sceneName))
+            sceneStates[sceneName] = new SceneState();
 
+        var state = sceneStates[sceneName];
+        if (!state.killedEnemies.Contains(enemyID))
+            state.killedEnemies.Add(enemyID);
+
+        SaveSceneState(sceneName, state);
+    }
     // --- Persistence ---
 
     private void SaveSceneState(string sceneName, SceneState state)
@@ -130,4 +148,5 @@ public class SceneState
 {
     public List<string> collectedItems = new List<string>();
     public List<string> triggeredCutscenes = new List<string>();
+    public List<string> killedEnemies = new List<string>();
 }
