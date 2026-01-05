@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
 {
     public static PlayerController player;
     public static GameManager instance;
-    public CameraManager cameraManager;
     
     bool isPaused = false;
     // Start is called before the first frame update
@@ -22,7 +21,6 @@ public class GameManager : MonoBehaviour
         
         if (instance != null && instance != this)
         {
-            instance.cameraManager = this.cameraManager;
             Destroy(gameObject); // destroy if new manager
             return;
         }
@@ -36,10 +34,9 @@ public class GameManager : MonoBehaviour
 
     public void EnterDoor(Door door)
     {
-        //cameraManager.SwitchRoom();
+        // cameraManager member removed, singleton only now :)
         print(CameraManager.instance.GetInstanceID());
-        print(cameraManager.GetInstanceID());
-        StartCoroutine(cameraManager.SwitchRoom(door));
+        StartCoroutine(CameraManager.instance.SwitchRoom(door));
     }
 
     public void SetPause(bool paused)

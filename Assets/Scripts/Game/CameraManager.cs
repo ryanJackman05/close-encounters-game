@@ -15,7 +15,6 @@ public class CameraManager : MonoBehaviour
     public CinemachineVirtualCamera cameraPos;
     public CinemachineBrain mainCam;
     public PlayableDirector playableDirector;
-	public Image blackOut;
 
     private float fadeOpacity = 0; // 0-1
 
