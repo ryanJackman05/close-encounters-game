@@ -23,14 +23,17 @@ public class CameraManager : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        print(name+" says: "+(instance!=null? "old instance = "+instance.name:"no instance"));
         if (instance != null)
         {
             //Destroy(blackOut.transform.root);
             mainCam.gameObject.SetActive(false);
-            print("BALCK" + instance.blackOut.name);
+            print("current CM Inst Blackout: " + instance.blackOut.name +'\n'+
+                  "new scene blackout: "+blackOut);
             blackOut = instance.blackOut;
         }
         instance = this;
+        print("new instance = "+instance.name);
     }
 
     // Update is called once per frame
@@ -97,6 +100,7 @@ public class CameraManager : MonoBehaviour
     {
         mainCam.gameObject.SetActive(false); // disable own mainCam
         instance.mainCam.gameObject.SetActive(true); // enable instance's mainCam
+        print("passing " + this.blackOut.name);
         instance.blackOut = this.blackOut; // pass blackout
         instance.Fade(0);
         //CameraManager.instance.mainCam.GetComponent<Camera>().enabled = true; // main camera starts off disabled, switch on
