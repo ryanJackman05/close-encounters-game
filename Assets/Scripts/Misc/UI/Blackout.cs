@@ -30,7 +30,7 @@ public class Blackout : MonoBehaviour
     {
         if (blackOut.color.a < fadeOpacity && fadeOpacity>0) // Black ON
         {
-            blackOut.color = new Color(0,0,0,1f/128);
+            blackOut.color += new Color(0,0,0,1f/128);
             if (blackOut.color.a >= fadeOpacity)
             {
                 faded = true;
@@ -55,6 +55,15 @@ public class Blackout : MonoBehaviour
         fadeOpacity = 0;
     }
 
+    public void SetFadeOut() // Black Screen ON
+    {
+        blackOut.color = new Color(0,0,0,1);
+    }
+    public void SetFadeIn() // Black Screen OFF
+    {
+        blackOut.color = new Color(0,0,0,0);
+    }
+    
     public bool isBlack()
     {
         return blackOut.color.a >= 1;

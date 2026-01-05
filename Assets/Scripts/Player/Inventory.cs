@@ -82,21 +82,21 @@ public class Inventory : MonoBehaviour
         if (setOpen /*!= isOpen*/)
         {
             // wait until faded
-            if (!isOpen && CameraManager.instance.faded)
+            if (!isOpen && Blackout.Instance.isBlack())
             {
                 isOpen = true;
                 inventoryScreen.SetActive(true);
-                CameraManager.instance.Fade(0);
+                Blackout.Instance.FadeIn();
                 EventSystem.current.SetSelectedGameObject(firstSlotGameObject);
             }
         }
         else
         {
-            if (isOpen && CameraManager.instance.faded)
+            if (isOpen && Blackout.Instance.isBlack())
             {
                 isOpen = false;
                 inventoryScreen.SetActive(false);
-                CameraManager.instance.Fade(0);
+                Blackout.Instance.FadeIn();
                 GameManager.instance.SetPause(false);
             }
         }
@@ -137,14 +137,14 @@ public class Inventory : MonoBehaviour
         if (!isOpen)
         {
             GameManager.instance.SetPause(true);
-            CameraManager.instance.Fade(1);
+            Blackout.Instance.FadeOut();
             setOpen = true;
         }
         else
         {// check if not in prompt, or menu open. Only close fully if no popups
             if ( /*Not in menu*/true)
             {
-                CameraManager.instance.Fade(1);
+                Blackout.Instance.FadeOut();
                 setOpen = false;
             }
         }

@@ -178,6 +178,13 @@ public class PlayerController : MonoBehaviour
         transform.position = pos;
         controller.enabled = true;
     }
+    public void SetRot(float rotationY)
+    {
+        print("rot"+rotationY);
+        controller.enabled = false;
+        transform.rotation = Quaternion.Euler(Vector3.up * rotationY);
+        controller.enabled = true;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("CameraTrigger"))
