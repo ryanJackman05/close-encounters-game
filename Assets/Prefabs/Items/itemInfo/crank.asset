@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: crank
   m_EditorClassIdentifier: 
   name: Square Crank
-  type: 
+  type: Key Item
   description: A handle with a square-shaped peg
   stackable: 0
   maxAmount: 1
   iconSprite: {fileID: -1817013048, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
-  useCases: 000000000300000002000000
+  model: {fileID: 0}
+  modelPrefab: {fileID: 0}
+  material: {fileID: 0}
+  useCases: 000000000400000003000000

@@ -1,0 +1,15 @@
+Below is a compiled list of all third-party resources used in this project. Anything not included was made by me.
+
+Textures:
+Carpet - https://ambientcg.com/view?id=Carpet012
+Wallpaper - https://www.freepik.com/free-vector/damask-seamless-pattern-element-vector-classical-luxury-old-fashioned-damask-ornament-royal-victorian-seamless-texture-wallpapers-textile-wrapping-vintage-exquisite-floral-baroque-template_26504016.htm#fromView=keyword&page=2&position=25&uuid=f0d81726-7ef7-4911-8ff3-f3d95156ac29&query=Wallpaper+texture
+	- 
+	-
+Wood - 
+Ceiling Paint -
+Bricks -
+Tiles -
+
+Models:
+
+Sounds:

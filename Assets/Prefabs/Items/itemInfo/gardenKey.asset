@@ -19,5 +19,6 @@ MonoBehaviour:
   maxAmount: 1
   iconSprite: {fileID: -1096256399, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
   model: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  modelPrefab: {fileID: 0}
   material: {fileID: 2100000, guid: 156c50ac5cdb2e74bbaf8aad3e802745, type: 2}
-  useCases: 0000000003000000
+  useCases: 0000000004000000

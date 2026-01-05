@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: gemYellow
   m_EditorClassIdentifier: 
   name: Yellow Gem
-  type: Key
+  type: Key Item
   description: A shining yellow gem with an inset on the back
   stackable: 0
   maxAmount: 1

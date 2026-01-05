@@ -64,10 +64,11 @@ public class CameraManager : MonoBehaviour
             if (_door.gameObject.scene == SceneManager.GetSceneByName(door.scene) &&
                 _door.doorIndex == door.nextDoorIndex) // Find next door
             {
+                _door.Unlock(); // unlock the other side of the door, just in case
                 GameManager.player.SetPos(_door.transform.position - _door.transform.forward); // doors face INTO the wall, so place player behind door
                 GameManager.player.SetRot(_door.transform.eulerAngles.y - 180); // face opposite from door
                 SwitchToNextScene(); // hand over CameraManager variables
-                SceneManager.UnloadSceneAsync(_door.scene, UnloadSceneOptions.None); // find the scene we're coming from, unload it and this object with it
+                SceneManager.UnloadSceneAsync(gameObject.scene, UnloadSceneOptions.None); // find the scene we're coming from, unload it and this object with it
                 break;
                 //GameManager.player.transform.SetPositionAndRotation(_door.transform.position - _door.transform.forward, _door.transform.rotation * Quaternion.Euler(0,180,0));
             }

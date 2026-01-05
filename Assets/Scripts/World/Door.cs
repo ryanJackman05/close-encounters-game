@@ -51,6 +51,7 @@ public class Door : MonoBehaviour
     public void Unlock()
     {
         print(gameObject.name + " unlocked");
+        if (isUnlocked) return; // prevent unnecessary saving
         RoomManager.Instance.MarkDoorUnlocked(gameObject.scene.name, name);
         isUnlocked = true;
         // todo display unlocked message

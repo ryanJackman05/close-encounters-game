@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -95,6 +96,27 @@ public class RoomManager : MonoBehaviour
                 door.isUnlocked = true;
             }
         }
+        // Retrigger door unlockers
+        foreach (var unlocker in FindObjectsOfType<DoorUnlocker>())
+        {
+            foreach (DoorUnlockerState savedUnlocker in state.doorUnlockers)
+            {
+                if (savedUnlocker.unlockerID == unlocker.name)
+                {
+                    if(savedUnlocker.timesActivated == unlocker.activationsTillUnlock)
+                        unlocker.QuietUnlock(); // quietly unlock the door, although it may already be handled by unlockedDoors
+                    else
+                    {
+                        for (int i = 0; i < savedUnlocker.timesActivated; i++)
+                        {
+                            unlocker.QuietActivate(); // activate once per saved activation, without reopening the door
+                        }
+                    }
+                    
+                        
+                }
+            }
+        }
     }
 
     public void MarkItemCollected(string sceneName, string itemID)
@@ -141,6 +163,29 @@ public class RoomManager : MonoBehaviour
 
         SaveSceneState(sceneName, state);
     }
+    public void UpdateDoorUnlocker(string sceneName, string unlockerID, int timesActivated)
+    {
+        if (!sceneStates.ContainsKey(sceneName))
+            sceneStates[sceneName] = new SceneState();
+
+        var state = sceneStates[sceneName];
+
+        //if (!state.doorUnlockers.Contains(unlockerID)) ; // removed Contains() check, as we want Activate to trigger multiple times
+        
+        foreach (DoorUnlockerState unlocker in state.doorUnlockers)
+        {
+            if (unlocker.unlockerID == unlockerID)
+            {
+                unlocker.timesActivated = timesActivated;
+                SaveSceneState(sceneName, state);
+                return;
+            }
+        }
+        
+        // if no unlocker found, add entry
+        state.doorUnlockers.Add(new DoorUnlockerState(unlockerID, timesActivated));
+        SaveSceneState(sceneName, state);
+    }
     // --- Persistence ---
 
     private void SaveSceneState(string sceneName, SceneState state)
@@ -169,4 +214,18 @@ public class SceneState
     public List<string> triggeredCutscenes = new List<string>();
     public List<string> killedEnemies = new List<string>();
     public List<string> unlockedDoors = new List<string>();
+    public List<DoorUnlockerState> doorUnlockers = new List<DoorUnlockerState>();
+}
+
+[Serializable]
+public class DoorUnlockerState
+{
+    public string unlockerID;
+    public int timesActivated;
+
+    public DoorUnlockerState(string unlockerID, int timesActivated)
+    {
+        this.unlockerID = unlockerID;
+        this.timesActivated = timesActivated;
+    }
 }

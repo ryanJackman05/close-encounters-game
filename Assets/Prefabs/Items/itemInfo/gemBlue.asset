@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: gemBlue
   m_EditorClassIdentifier: 
   name: Blue Gem
-  type: Key
+  type: Key Item
   description: A glistening blue gem with an inset on the back
   stackable: 0
   maxAmount: 1
