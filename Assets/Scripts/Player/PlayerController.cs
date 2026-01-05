@@ -98,6 +98,7 @@ public class PlayerController : MonoBehaviour
         {
             canMove = true;
             RoomManager.Instance.MarkItemCollected(pickup.gameObject.scene.name, pickup.name);
+            GameManager.instance.SetEventText("Got "+pickup.item.name+'.');
         }
     }
     public void ShootGun()

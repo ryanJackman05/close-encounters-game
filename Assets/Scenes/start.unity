@@ -887,7 +887,7 @@ Transform:
   m_GameObject: {fileID: 598876753}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.2807178, y: -2.9592142, z: 3.35}
+  m_LocalPosition: {x: -14.019714, y: 1.5455511, z: -0.61473846}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2230,7 +2230,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9245e734466c4ba4f8dc8e5b8bf3c061, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Survival Horror
+  sceneName: 1Hallway
 --- !u!4 &1227493919
 Transform:
   m_ObjectHideFlags: 0

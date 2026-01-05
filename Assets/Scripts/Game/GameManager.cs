@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Playables;
@@ -9,6 +11,8 @@ public class GameManager : MonoBehaviour
 {
     public static PlayerController player;
     public static GameManager instance;
+    TextMeshProUGUI eventText;
+    private float remainingTextTime;
     
     bool isPaused = false;
     // Start is called before the first frame update
@@ -32,6 +36,12 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(EventSystem.current);
     }
 
+    void Update()
+    {
+        if(remainingTextTime > 0) remainingTextTime -= Time.deltaTime;
+        else eventText.text = "";
+    }
+
     public void EnterDoor(Door door)
     {
         // cameraManager member removed, singleton only now :)
@@ -44,6 +54,11 @@ public class GameManager : MonoBehaviour
         Time.timeScale = paused ? 0 : 1;
     }
 
+    public void SetEventText(string text)
+    {
+        eventText.text = text;
+        remainingTextTime = 3;
+    }
     public void Debug()
     {
         print("DEBUG");

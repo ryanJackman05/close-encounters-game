@@ -39,7 +39,8 @@ public class Door : MonoBehaviour
         else
         {
             // key is null and door is locked, must be opened some other way
-            print(gameObject.name + " locked");// todo display locked message
+            GameManager.instance.SetEventText("This door opens some other way.");
+            print(gameObject.name + " locked");
         }
     }
 
@@ -54,7 +55,7 @@ public class Door : MonoBehaviour
         if (isUnlocked) return; // prevent unnecessary saving
         RoomManager.Instance.MarkDoorUnlocked(gameObject.scene.name, name);
         isUnlocked = true;
-        // todo display unlocked message
+        GameManager.instance.SetEventText("The door unlocked.");
     }
     public void DoorAnimation()
     {

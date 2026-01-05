@@ -259,6 +259,7 @@ public class Inventory : MonoBehaviour
             if (returnAmount > 0)
             {
                 /*Put back on floor*/;
+                GameManager.instance.SetEventText("Left "+returnAmount+' '+pickup.item.name+'.');
                 pickup.amount = returnAmount;
                 UpdateIcons();
                 return true;
@@ -268,6 +269,7 @@ public class Inventory : MonoBehaviour
             UpdateIcons();
             return true;
         }
+        GameManager.instance.SetEventText("Not enough room to hold this.");
         return false;
     }
     public void DropSelectedItem() // todo improve selectedItem with index
@@ -309,7 +311,6 @@ public class Inventory : MonoBehaviour
             {
                 examineView.SetText("That didn't work.");
             }
-            // todo -> "that doesn't go here" | [play event]
         }
         
     }
