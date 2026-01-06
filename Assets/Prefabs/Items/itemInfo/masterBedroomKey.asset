@@ -17,8 +17,8 @@ MonoBehaviour:
   description: A key for the house owner's bedroom
   stackable: 0
   maxAmount: 1
-  iconSprite: {fileID: 0}
+  iconSprite: {fileID: -1096256399, guid: bb0b9b6f2621ff14393c36977c2db8f5, type: 3}
   model: {fileID: 0}
-  modelPrefab: {fileID: 0}
+  modelPrefab: {fileID: 919132149155446097, guid: 5b24ddc82e6ac254298c7123aee179fc, type: 3}
   material: {fileID: 0}
   useCases: 0000000004000000

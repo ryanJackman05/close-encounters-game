@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
 {
     public static PlayerController player;
     public static GameManager instance;
-    TextMeshProUGUI eventText;
+    public TextMeshProUGUI eventText;
     private float remainingTextTime;
     
     bool isPaused = false;

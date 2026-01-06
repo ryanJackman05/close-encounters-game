@@ -70,6 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   keyItem: {fileID: 0}
+  activateTarget: {fileID: 0}
 --- !u!114 &220046542253910415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +137,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: bullets
       objectReference: {fileID: 0}
+    - target: {fileID: 4253280567622488715, guid: 32762e2c93c9a2d4ba33e01b885deff7, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 156c50ac5cdb2e74bbaf8aad3e802745, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

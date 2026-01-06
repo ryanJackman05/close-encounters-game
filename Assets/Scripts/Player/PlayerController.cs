@@ -78,6 +78,13 @@ public class PlayerController : MonoBehaviour
             ShootGun();
         }
     }
+    void OnReload()
+    {
+        if (inventory.equippedItem != null && !grabbed && canMove)
+        {
+            ReloadGun();
+        }
+    }
     void OnInventory()
     {
         if (!inventory.isOpen) inventory.ToggleInventory(); // player can open inventory, but is not in control of closing it
@@ -111,11 +118,12 @@ public class PlayerController : MonoBehaviour
             //play gun click sound effect
             return;
         }
+        SoundManager.Instance.PlaySound("pistol_shot");
         
         RaycastHit hit;
         Debug.DrawRay(transform.position+transform.forward, transform.forward, Color.red, 1);
         Instantiate(muzzleFlash, transform.position+transform.forward, transform.rotation);
-        if (Physics.Raycast(transform.position+transform.forward, transform.forward, out hit, 20))
+        if (Physics.Raycast(transform.position+transform.forward, transform.forward, out hit, 40))
         {
             Instantiate(impact, hit.point, Quaternion.LookRotation(hit.normal));
             if (hit.transform.GetComponent<Entity>() != null)
@@ -128,6 +136,18 @@ public class PlayerController : MonoBehaviour
                 hit.transform.GetComponent<EnemyController>().Hit(0.1f); // todo add stun value to Weapon class
             }
             
+        }
+    }
+
+    public void ReloadGun()
+    {
+        if (inventory.TryReload())
+        {
+            GameManager.instance.SetEventText("Reloaded");
+        }
+        else
+        {
+            GameManager.instance.SetEventText("No ammo to reload!");
         }
     }
     public void Climb(Transform climbableSurface)

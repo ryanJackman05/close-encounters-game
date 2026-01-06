@@ -35,6 +35,10 @@ public class Door : MonoBehaviour
             {
                 Unlock();
             }
+            else
+            {
+                GameManager.instance.SetEventText("This door needs a key");
+            }
         }
         else
         {

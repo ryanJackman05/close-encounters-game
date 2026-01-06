@@ -387,6 +387,20 @@ public class Inventory : MonoBehaviour
         }
         return null;
     }
+    public bool TryReload() // returns the weapon if the currentItem can be fired
+    {
+        if (equippedItem != null && equippedItem.amount < equippedItem.maxAmount)
+        {
+            Weapon w = equippedItem.item as Weapon;
+            int bullets = takeAmmo(w.ammo, equippedItem.maxAmount - equippedItem.amount);
+            if (bullets > 0)
+            {
+                equippedItem.amount = bullets;
+                return true;
+            }
+        }
+        return false;
+    }
     public bool hasItem(Item item)
     {
         foreach (InventoryItem i in items)
@@ -397,5 +411,27 @@ public class Inventory : MonoBehaviour
             }
         }
         return false;
+    }
+    public int takeAmmo(Item ammo, int needed)
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            InventoryItem a = items[i];
+            if (a.item == ammo)
+            {
+                if (a.amount > needed)
+                {
+                    a.amount -= needed;
+                    return needed;
+                }
+                else // less or exactly
+                {
+                    int amountRet = a.amount;
+                    a = null;
+                    return amountRet;
+                }
+            }
+        }
+        return 0;
     }
 }
